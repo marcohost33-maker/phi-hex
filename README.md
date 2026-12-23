@@ -396,14 +396,29 @@ und kagome sind nur Neu-Fits alter, leicht verzerrter Daten. (5) X_R und X_Upsil
 unterscheiden sich um -0.007 (honeycomb) und -0.010 (Quadratgitter); vermutlich Vortexterme hoeherer Ordnung,
 nicht bewiesen.
 
+Eingecheckte Evidenz nachrechnen (kein Messlauf):
+
 ```bash
-# Audit O2 (rund 7 min, nur Bildschirmausgabe). ACHTUNG: ohne --scale 4 ueberschreibt
-# der Aufruf den eingecheckten Report mit einem Lauf kleinerer Statistik.
-python "src/261223 PHY055 wolff stopping-rule audit v01.py" --scale 4
-python "src/261223 PHY056 w4 v04 unbiased helicity rg-flow v01.py" control    # rund 0.5 h
-python "src/261223 PHY056 w4 v04 unbiased helicity rg-flow v01.py" honeycomb  # rund 1.3 h
+python "src/261223 PHY056 w4 v04 unbiased helicity rg-flow v01.py" control --analyse-only
+python "src/261223 PHY056 w4 v04 unbiased helicity rg-flow v01.py" honeycomb --analyse-only
 python "src/261223 PHY057 w4 v04 adjudication v01.py"
 python "src/261223 PHY058 post-hoc O2 impact and legacy refit v01.py"
+```
+
+Ohne `--analyse-only` nimmt PHY056 den vorhandenen Checkpoint wieder auf und bricht bei
+anderer Provenienz ab ("checkpoint provenance mismatch"). Beim eingecheckten
+Kontrollprodukt ist das immer so (Schaetzerdateien Stand `238f44c`, Messkernel gleich).
+**Neu messen** darum nur in einem getrennten Checkout, die Evidenz hier bleibt unberuehrt:
+
+```bash
+git worktree add ../phi-hex-remeasure HEAD
+cd ../phi-hex-remeasure
+rm results/261223\ PHY056\ *production.json      # nur im neuen Checkout
+python "src/261223 PHY056 w4 v04 unbiased helicity rg-flow v01.py" control    # rund 0.5 h
+python "src/261223 PHY056 w4 v04 unbiased helicity rg-flow v01.py" honeycomb  # rund 1.3 h
+# Audit O2, rund 7 min. Ohne --scale 4 wuerde der Report durch einen Lauf mit kleinerer
+# Statistik ersetzt; mit --scale 4 nur Bildschirmausgabe.
+python "src/261223 PHY055 wolff stopping-rule audit v01.py" --scale 4
 ```
 
 PHY031, PHY045, PHY054, PHY055, PHY056 und die v04-Spec sind per SHA-256 an das Produkt
