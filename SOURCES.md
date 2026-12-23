@@ -486,3 +486,4 @@ die aktuellen Bytes auf dem W4-Haertungs-Branch.
 | 9165DF1CA6AF800E | 2026-12-23 | results | repo-native: `results/261223 PHY055 wolff stopping-rule audit report.json` (Audit O2, scale=4, OVERALL PASS) |
 | 8F87A16094BA31F2 | 2026-12-23 | results | repo-native: `results/261223 PHY055 wolff stopping-rule audit report.txt` (Textfassung Audit O2) |
 | 67525E326DB16204 | 2026-12-23 | results | repo-native: `results/261223 PHY056 square-skew control production.json` (Kontrollkampagne 6 L x 11 T x 16 Seeds, Wall 1857 s; Schaetzerdateien im Produkt = Stand 238f44c, Kernel unveraendert) |
+| 1C9403BECAEBA2A2 | 2026-12-23 | src | repo-native: `src/261223 PHY058 post-hoc O2 impact and legacy refit v01.py` (nachtraegliche Diagnose O2-Wirkung auf W4 v03, Neu-Fit alter Upsilon-Daten; noch ohne Report) |

@@ -1,0 +1,144 @@
+"""PHY058 - NACHTRAEGLICH: Wirkung von Audit O2 auf alte Daten, Neu-Fit.
+
+Autor: Coworker Research / Coworkerz, 2026-12-23
+Nicht vorregistriert, aendert kein Verdikt.
+(a) PHY049 (W4 v03, verzerrter Kernel) gegen PHY056 (korrigiert): X_R minus
+    RG-Fluss des v04-Fits, je L gemittelt im Primaerfenster.
+(b) Neu-Fit der alten Upsilon-Daten (PHY046/048/051, verzerrter Kernel) mit dem
+    v04-Schaetzer. Die O2-Verzerrung ist darin NICHT korrigiert.
+"""
+from __future__ import annotations
+
+import importlib.util
+import json
+import math
+import sys
+from pathlib import Path
+
+_SRC = Path(__file__).resolve().parent
+_ROOT = _SRC.parent
+
+
+def _load(name: str, filename: str):
+    if name in sys.modules:
+        return sys.modules[name]
+    spec = importlib.util.spec_from_file_location(name, _SRC / filename)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+_p56 = _load("phy056_w4_v04",
+             "261223 PHY056 w4 v04 unbiased helicity rg-flow v01.py")
+_p54 = _p56._p54
+np = _p56.np
+OUT = _ROOT / "results" / "261223 PHY058 post-hoc O2 impact report.json"
+LEGACY = {
+    "square": ("260926 PHY048 square pipeline validation report.json",
+               _p54.TAU_SQUARE, 0.89, 0.892943),
+    "triangular": ("260928 PHY051 triangular area-helicity report.json",
+                   _p54.TAU_HEX, 1.46, 1.4654),
+    "honeycomb": ("260926 PHY046 honeycomb w4 wolff area-helicity report.json",
+                  _p54.TAU_HEX, 0.57, None),
+    "kagome": ("260928 PHY051 kagome area-helicity report.json",
+               _p54.TAU_HEX, 0.82, None),
+}
+
+
+def _read(name: str) -> dict:
+    return json.loads((_ROOT / "results" / name).read_text(encoding="utf-8"))
+
+
+def ratio_offsets(points, flow) -> list:
+    """Je L gewichtetes Mittel X_R - X_Fluss, nur Punkte im Primaerfenster."""
+    out = []
+    for L in sorted({p[0] for p in points}):
+        sel = [(xr - float(_p54.flow_x(L, T, flow)), se)
+               for ell, T, xr, se in points if ell == L
+               and _p56.PRIMARY["x_lo"] < float(_p54.flow_x(L, T, flow))
+               < _p56.PRIMARY["x_hi"]]
+        if sel:
+            w = [1 / s ** 2 for _, s in sel]
+            out.append({"L": int(L), "n": len(sel), "se": sum(w) ** -0.5,
+                        "mean": sum(a * d for a, (d, _) in zip(w, sel))
+                        / sum(w)})
+    return out
+
+
+def legacy_ratio_points(d: dict) -> list:
+    cell: dict = {}
+    for r in d["rows"]:
+        cell.setdefault((r["L"], r["T"]), []).append(
+            (r["g_quarter"], r["g_half"]))
+    raw = []
+    for (L, T), v in sorted(cell.items()):
+        v = np.array(v)
+
+        def f(m):
+            return _p54.x_from_ratio(float(m[1] / m[0]), _p54.TAU_HEX)
+        jk = [f(np.delete(v, i, 0).mean(0)) for i in range(len(v))]
+        raw.append((L, T, f(v.mean(0)), math.sqrt(len(v) - 1) * np.std(jk)))
+    a = np.array(raw)
+    se = _p54.smooth_se(a[:, 0], a[:, 1], a[:, 3], d["n_seeds"])
+    return [(L, T, x, float(s)) for (L, T, x, _), s in zip(raw, se)]
+
+
+def legacy_refit(name: str) -> dict:
+    fn, tau, tc0, ref = LEGACY[name]
+    d = _read(fn)
+    pr = d["production"]
+    ups = (d.get("data") or {}).get("ups_area") or pr["ups_area"]
+    rows = []
+    for L, curves in ups.items():
+        for T, v in zip(pr["t_grid"], curves):
+            v = np.array(v, float) / T
+            if v.ndim != 1 or len(v) < 3:
+                raise ValueError("seed values required")
+            if v.mean() > 0.35:
+                x = _p54.x_from_helicity(float(v.mean()), tau)
+                rows.append((int(L), T, x, math.pi / 2 * v.std(ddof=1)
+                             / math.sqrt(len(v))))
+    a = np.array(rows)
+    se = _p54.smooth_se(a[:, 0], a[:, 1], a[:, 3], pr["n_seeds"])
+    p = {"L": a[:, 0], "T": a[:, 1], "xy": a[:, 2], "se_y_s": se}
+    prim = _p56.estimate(p, _p56.PRIMARY, tc0)
+    var = {k: _p56.estimate(p, v, tc0)["Tc"] for k, v in _p56.VARIANTS.items()}
+    return {"Tc": prim["Tc"], "se": prim["se"], "chi2_dof": prim["chi2_dof"],
+            "variants": var, "reference": ref,
+            "syst": max(abs(v - prim["Tc"]) for v in var.values())}
+
+
+def main() -> None:
+    prod = _read(_p56.CAMPAIGNS["honeycomb"]["file"])
+    _p56.validate(prod)
+    p = _p56.points(prod)
+    flow = _p56.estimate(p, _p56.PRIMARY, 0.57)["p"]
+    rep = {"module": "PHY058_post_hoc_O2_impact_v01", "post_hoc": True,
+           "attribution": "Coworker Research / Coworkerz",
+           "ratio_offset_phy049_biased": ratio_offsets(legacy_ratio_points(
+               _read("260927 PHY049 honeycomb correlation-ratio production"
+                     ".json")), flow),
+           "ratio_offset_phy056_fixed": ratio_offsets(
+               list(zip(p["L"], p["T"], p["xr"], p["se_r_s"])), flow),
+           "legacy_refit": {k: legacy_refit(k) for k in LEGACY}}
+    o = ["PHY058 - NACHTRAEGLICH, nicht vorregistriert", rep["attribution"],
+         "=" * 70, "(a) <X_R - X_Fluss(v04)> je L"]
+    for lab in ("phy049_biased", "phy056_fixed"):
+        o.append(f"  {lab}: " + "  ".join(
+            f"L={r['L']}:{r['mean']:+.4f}({r['se']:.4f})"
+            for r in rep["ratio_offset_" + lab]))
+    o.append("(b) Neu-Fit alter Upsilon-Daten (O2-Verzerrung enthalten)")
+    for k, r in rep["legacy_refit"].items():
+        o.append(f"  {k:10s} T_c={r['Tc']:.4f} +- {r['se']:.4f} (stat) "
+                 f"+- {r['syst']:.4f} (Varianten)  chi2/dof="
+                 f"{r['chi2_dof']:.2f}  Ref={r['reference']}")
+    txt = "\n".join(o) + "\n"
+    print(txt)
+    OUT.write_text(json.dumps(rep, indent=1) + "\n", encoding="utf-8",
+                   newline="\n")
+    OUT.with_suffix(".txt").write_text(txt, encoding="utf-8", newline="\n")
+
+
+if __name__ == "__main__":
+    main()
