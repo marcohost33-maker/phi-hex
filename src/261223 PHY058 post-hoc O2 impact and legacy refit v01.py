@@ -6,9 +6,15 @@ Nicht vorregistriert, aendert kein Verdikt.
     RG-Fluss des v04-Fits, je L gemittelt im Primaerfenster.
 (b) Neu-Fit der alten Upsilon-Daten (PHY046/048/051, verzerrter Kernel) mit dem
     v04-Schaetzer. Die O2-Verzerrung ist darin NICHT korrigiert.
+(c) Matching gegen das Quadratgitter (Idee: Hasenbusch/Pinn): am BKT-Punkt
+    ist X(L) auf gleichem Torus universell bis auf eine Laengenskala. Gesucht
+    ist T, bei dem X_honeycomb(T, L) auf die GEMESSENE kritische Kurve des
+    Quadratgitters (T = 1/1.1199) faellt. Ein gemeinsamer Fehler des
+    RG-Fluss-Modells hebt sich dabei weitgehend heraus.
 """
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import json
 import math
@@ -109,10 +115,61 @@ def legacy_refit(name: str) -> dict:
             "syst": max(abs(v - prim["Tc"]) for v in var.values())}
 
 
+def _at_temperature(p: dict, T0: float, x=None):
+    """X(L) bei T0: je L gewichtete Quadratik in T; Rueckgabe L, X, SE."""
+    x = p["xy"] if x is None else x
+    out = []
+    for L in sorted(set(p["L"])):
+        m = p["L"] == L
+        d = p["T"][m] - T0
+        w = 1.0 / p["se_y_s"][m]
+        A = np.column_stack([np.ones_like(d), d / 0.01, (d / 0.01) ** 2])
+        cov = np.linalg.inv((A * w[:, None]).T @ (A * w[:, None]))
+        out.append((L, float(cov[0] @ (A.T @ (w ** 2 * x[m]))),
+                    math.sqrt(cov[0, 0])))
+    return tuple(np.array(v) for v in zip(*out))
+
+
+def match_to_square(hon: dict, sq: dict, l_min: int = 48, n_boot: int = 200,
+                    seed: int = 58_000_001) -> dict:
+    """T_c(honeycomb) aus dem Matching; Fehler per parametrischem Bootstrap
+    beider Datensaetze, dazu die Unsicherheit 1e-4 von beta_c(square)."""
+    from scipy.optimize import least_squares
+
+    def curve(ell, c):          # kritische Kurve mit naechster Log-Ordnung
+        z = 2.0 * (ell + c[0])
+        return 1.0 / z + c[1] / z ** 2
+
+    def solve(xh, xs, t_sq):
+        L, y, e = _at_temperature(sq, t_sq, xs)
+        k = L >= l_min
+        c = least_squares(lambda v: (curve(np.log(L[k]), v) - y[k]) / e[k],
+                          [0.8, 0.0]).x
+
+        def res(v):
+            Lh, yh, eh = _at_temperature(hon, v[0], xh)
+            j = Lh >= l_min
+            return (yh[j] - curve(np.log(Lh[j]) + v[1], c)) / eh[j]
+        r = least_squares(res, [0.567, 0.5], x_scale=[0.001, 0.5],
+                          diff_step=1e-4)
+        return r.x[0], r.x[1], 2 * r.cost, len(r.fun) - 2
+    rng = np.random.default_rng(seed)
+    tc, lam, chi2, dof = solve(None, None, _p56.T_SQUARE_REF)
+    b = [solve(hon["xy"] + hon["se_y_s"] * rng.standard_normal(len(hon["xy"])),
+               sq["xy"] + sq["se_y_s"] * rng.standard_normal(len(sq["xy"])),
+               1.0 / (1.1199 + 1e-4 * rng.standard_normal()))[0]
+         for _ in range(n_boot)]
+    return {"Tc": float(tc), "se": float(np.std(b, ddof=1)),
+            "log_scale": float(lam), "chi2": float(chi2), "dof": dof}
+
+
 def main() -> None:
     prod = _read(_p56.CAMPAIGNS["honeycomb"]["file"])
     _p56.validate(prod)
     p = _p56.points(prod)
+    control = _read(_p56.CAMPAIGNS["control"]["file"])
+    _p56.validate(control)
+    ctrl = _p56.points(control)
     flow = _p56.estimate(p, _p56.PRIMARY, 0.57)["p"]
     rep = {"module": "PHY058_post_hoc_O2_impact_v01", "post_hoc": True,
            "attribution": "Coworker Research / Coworkerz",
@@ -121,6 +178,13 @@ def main() -> None:
                      ".json")), flow),
            "ratio_offset_phy056_fixed": ratio_offsets(
                list(zip(p["L"], p["T"], p["xr"], p["se_r_s"])), flow),
+           "matching": {f"lmin_{m}": match_to_square(p, ctrl, m)
+                        for m in (32, 48, 70)},
+           "input_sha256": {f: hashlib.sha256(
+               (_ROOT / "results" / f).read_bytes()).hexdigest().upper()
+               for f in (_p56.CAMPAIGNS["honeycomb"]["file"],
+                         _p56.CAMPAIGNS["control"]["file"],
+                         *(v[0] for v in LEGACY.values()))},
            "legacy_refit": {k: legacy_refit(k) for k in LEGACY}}
     o = ["PHY058 - NACHTRAEGLICH, nicht vorregistriert", rep["attribution"],
          "=" * 70, "(a) <X_R - X_Fluss(v04)> je L"]
@@ -133,6 +197,10 @@ def main() -> None:
         o.append(f"  {k:10s} T_c={r['Tc']:.4f} +- {r['se']:.4f} (stat) "
                  f"+- {r['syst']:.4f} (Varianten)  chi2/dof="
                  f"{r['chi2_dof']:.2f}  Ref={r['reference']}")
+    o.append("(c) Matching an die gemessene kritische Kurve des Quadratgitters")
+    for k, r in rep["matching"].items():
+        o.append(f"  {k}: T_c={r['Tc']:.5f} +- {r['se']:.5f}  "
+                 f"chi2/dof={r['chi2']:.1f}/{r['dof']}")
     txt = "\n".join(o) + "\n"
     print(txt)
     OUT.write_text(json.dumps(rep, indent=1) + "\n", encoding="utf-8",
