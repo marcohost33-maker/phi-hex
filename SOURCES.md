@@ -494,3 +494,10 @@ die aktuellen Bytes auf dem W4-Haertungs-Branch.
 | 3334125827C310B6 | 2026-12-23 | tests | repo-native: `tests/test_phy058_posthoc_and_o2_guard.py` (6 Tests: O2-Waechter, Matching-Rueckgewinnung, Altdaten-Kontrolle) |
 | 829A49BE7B238EE6 | 2026-12-23 | results | repo-native: `results/261223 PHY056 honeycomb w4 v04 production.json` (UNVOLLSTAENDIGER Checkpoint (L=32..160), complete=false, nicht auswertbar; supersediert vorherige Zeile fuer diesen Pfad) |
 | 5A6B7B3F1F19CA2A | 2026-12-23 | results | repo-native: `results/261223 PHY056 honeycomb w4 v04 production.json` (W4-v04-Produktion VOLLSTAENDIG, 6 L x 13 T x 16 Seeds = 1248 Zeilen, complete=true; supersediert die Checkpoint-Zeilen fuer diesen Pfad) |
+| CE5A2E04166FF202 | 2026-12-23 | src | repo-native: `src/261223 PHY058 post-hoc O2 impact and legacy refit v01.py` (Teil (d) hoeherer Fluss-Term, nach Sicht des Ergebnisses ergaenzt; supersediert vorherige Zeile fuer diesen Pfad) |
+| 0D3FBC433034827A | 2026-12-23 | spec | repo-native: `spec/261223 PHI HEX O2 wolff stopping rule v01.md` (Nachtrag grosse L, Modulliste verweist auf Waechter-Test; supersediert vorherige Zeile fuer diesen Pfad) |
+| 4C749561195A8018 | 2026-12-23 | tests | repo-native: `tests/test_phy058_posthoc_and_o2_guard.py` (10 Tests, dazu Bindung Produkt/Code/Verdikt; supersediert vorherige Zeile fuer diesen Pfad) |
+| 9A9D35792C64E802 | 2026-12-23 | results | repo-native: `results/261223 PHY057 w4 v04 adjudication report.json` (Adjudikation W4 v04, LOW_POSITION, G0-G7 PASS) |
+| 40B78B82C885FCD8 | 2026-12-23 | results | repo-native: `results/261223 PHY057 w4 v04 adjudication report.txt` (Textfassung) |
+| A9E60AC76CE83A6B | 2026-12-23 | results | repo-native: `results/261223 PHY058 post-hoc O2 impact report.json` (nachtraegliche Diagnose, Teile a-d) |
+| 932D816642881D0D | 2026-12-23 | results | repo-native: `results/261223 PHY058 post-hoc O2 impact report.txt` (Textfassung) |

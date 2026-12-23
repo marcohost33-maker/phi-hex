@@ -1,0 +1,25 @@
+PHY057 - W4 v04 Adjudikation
+Coworker Research / Coworkerz
+======================================================================
+T_BKT(honeycomb) = 0.56609 +- 0.00070  (stat 0.00007, Varianten 0.00038, Kontrolle 0.00059)
+VERDIKT: LOW_POSITION
+Fit: chi2/dof 1.20, n=63, p={'Tc': 0.5661, 'a': 0.7558, 'l0': 1.6109, 'q': 6.3423, 'r': -15.8645}
+Varianten: lmin_32 0.56603, lmin_70 0.56626, x_hi_0.15 0.56609, x_lo_0 0.56609, x_lo_-0.10 0.56610, cubic_w 0.56609, cubic_no_r 0.56631, lattice_e 0.56647
+Kontrolle square: 0.89201 (Soll 0.89294, -0.104 %)
+--- Gates ---
+  [PASS] G0_ESTIMATOR_FROZEN
+  [PASS] G1_AUDIT_O2_PASS
+  [PASS] G2_SAME_KERNEL_AS_CONTROL
+  [PASS] G3_CONTROL_RECOVERS_SQUARE
+  [PASS] G4_FIT_OK
+  [PASS] G5_SIGMA_TOT
+  [PASS] G6_COLD_HOT
+  [PASS] G7_RATIO_CHANNEL_CONSISTENT
+--- Referenzen (z = Abstand / kombinierter Fehler) ---
+  W4_v02_repo    0.5649(0.0040)  z=+0.29  PHY046, Stoppregel O2 verzerrt
+  HT_series_a    0.5675(0.0013)  z=-0.95  1/(2*0.881(2)); Konvention erschlossen
+  Jiang_2024     0.5720(0.0030)  z=-1.92  arXiv:2406.14812
+  deAndrade_WL   0.5760(0.0030)  z=-3.22  arXiv:2406.12076
+  deAndrade_SA   0.5750(0.0080)  z=-1.11  arXiv:2406.12076
+--- Audit O1 normierungsfrei: <X_R - X_Y> ---
+  per Flaeche -0.0069 (Kontrolle -0.0104)   per Site -0.3275 +- 0.0008 (z=-402)

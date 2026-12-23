@@ -11,6 +11,9 @@ Nicht vorregistriert, aendert kein Verdikt.
     ist T, bei dem X_honeycomb(T, L) auf die GEMESSENE kritische Kurve des
     Quadratgitters (T = 1/1.1199) faellt. Ein gemeinsamer Fehler des
     RG-Fluss-Modells hebt sich dabei weitgehend heraus.
+(d) Nicht registrierte Modellvariante: naechste Ordnung IM Fluss,
+    dX/dl = -2 (X^2 - t)(1 + g X), numerisch integriert. Verschiebt sie T_c
+    staerker als sigma_tot, waere der registrierte Fehler zu klein.
 """
 from __future__ import annotations
 
@@ -163,6 +166,46 @@ def match_to_square(hon: dict, sq: dict, l_min: int = 48, n_boot: int = 200,
             "log_scale": float(lam), "chi2": float(chi2), "dof": dof}
 
 
+def flow_cubic(L, T, p: dict, n: int = 80) -> np.ndarray:
+    """Fluss mit g-Term; Start analytisch (g = 0) bei ln L + l0 = 1.2, RK4.
+    Ein Startfehler durch g ist in l0 absorbiert."""
+    L, T = np.asarray(L, float), np.asarray(T, float)
+    u = (p["Tc"] - T) / p["Tc"]
+    t = p["a"] * u * (1.0 + p["q"] * u)
+    s = np.sqrt(np.abs(t)) + 1e-9
+    x = np.where(t > 0, s / np.tanh(2.4 * s), s / np.tan(2.4 * s))
+    h = (np.log(L) + p["l0"] + p["r"] * u - 1.2) / n
+
+    def f(y):
+        return -2.0 * (y * y - t) * (1.0 + p["g"] * y)
+    for _ in range(n):
+        k1 = f(x)
+        k2 = f(x + h * k1 / 2)
+        k3 = f(x + h * k2 / 2)
+        x = x + h * (k1 + 2 * k2 + 2 * k3 + f(x + h * k3)) / 6
+    return x
+
+
+def fit_flow_cubic(p: dict, start: dict, l_min: int = 48) -> dict:
+    from scipy.optimize import least_squares
+    c = _p56.PRIMARY
+    m = (p["L"] >= l_min) & (p["xy"] > c["x_lo"]) & (p["xy"] < c["x_hi"])
+    names = ("Tc", "a", "l0", "q", "r", "g")
+    r = least_squares(
+        lambda v: (flow_cubic(p["L"][m], p["T"][m], dict(zip(names, v)))
+                   - p["xy"][m]) / p["se_y_s"][m],
+        [{**start, "g": 0.0}[k] for k in names],
+        x_scale=[0.005, 1.0, 1.0, 3.0, 5.0, 1.0],
+        bounds=([0.5, 0.01, -2, -50, -100, -4], [1.0, 20, 20, 50, 100, 10]))
+    if not r.success:
+        raise RuntimeError("cubic flow fit did not converge")
+    cov = np.linalg.pinv(r.jac.T @ r.jac)
+    return {"Tc": float(r.x[0]), "se": float(math.sqrt(cov[0, 0])),
+            "g": float(r.x[5]), "g_se": float(math.sqrt(cov[5, 5])),
+            "chi2": float(2 * r.cost), "dof": int(m.sum()) - 6,
+            "at_bound": bool(np.any(r.active_mask))}
+
+
 def main() -> None:
     prod = _read(_p56.CAMPAIGNS["honeycomb"]["file"])
     _p56.validate(prod)
@@ -180,6 +223,12 @@ def main() -> None:
                list(zip(p["L"], p["T"], p["xr"], p["se_r_s"])), flow),
            "matching": {f"lmin_{m}": match_to_square(p, ctrl, m)
                         for m in (32, 48, 70)},
+           "cubic_flow": {
+               k: {f"lmin_{m}": fit_flow_cubic(d, f, m)
+                   for m in (32, 48, 70)}
+               for k, d, f in (("honeycomb", p, flow), ("control", ctrl,
+                               _p56.estimate(ctrl, _p56.PRIMARY,
+                                             _p56.CAMPAIGNS["control"]["tc0"])["p"]))},
            "input_sha256": {f: hashlib.sha256(
                (_ROOT / "results" / f).read_bytes()).hexdigest().upper()
                for f in (_p56.CAMPAIGNS["honeycomb"]["file"],
@@ -201,6 +250,12 @@ def main() -> None:
     for k, r in rep["matching"].items():
         o.append(f"  {k}: T_c={r['Tc']:.5f} +- {r['se']:.5f}  "
                  f"chi2/dof={r['chi2']:.1f}/{r['dof']}")
+    o.append("(d) Fluss mit g-Term (nicht registriert)")
+    for k, v in rep["cubic_flow"].items():
+        for m, r in v.items():
+            o.append(f"  {k:9s} {m}: T_c={r['Tc']:.5f} +- {r['se']:.5f}  "
+                     f"g={r['g']:+.2f}({r['g_se']:.2f})  "
+                     f"chi2/dof={r['chi2']:.1f}/{r['dof']}")
     txt = "\n".join(o) + "\n"
     print(txt)
     OUT.write_text(json.dumps(rep, indent=1) + "\n", encoding="utf-8",

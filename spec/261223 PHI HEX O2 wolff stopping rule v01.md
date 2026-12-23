@@ -6,8 +6,7 @@
 
 ## Befund
 Der Wolff-Sweep des Repos (PHY026, PHY045 und alle Module, die ihn benutzen:
-u. a. PHY027 bis PHY038, soweit sie Wolff-Daten erzeugen oder auswerten,
-sowie PHY043, PHY046, PHY048, PHY049, PHY051, PHY052) baut
+exakte Liste: `LEGACY_TARGET_RULE` in `tests/test_phy058_posthoc_and_o2_guard.py`) baut
 Cluster, bis die Zahl geflippter Spins den Zielwert erreicht, und misst dann.
 Der Messzeitpunkt haengt damit von der Clustergroesse ab: gemessen wird
 bevorzugt nach grossen Clustern. Die Einzelzuege erfuellen detaillierte
@@ -33,3 +32,12 @@ Balance, die gemessene Teilfolge ist trotzdem verzerrt.
 Zwischen zwei Messungen liegt eine vorab FESTE Zahl von Cluster-Zuegen. Neue
 Wolff-Kernel brauchen ein exaktes Orakel (Ring), nicht nur VAL-BIT und Mixing.
 Alte Module werden nicht still geaendert (Lineage, Fingerprint W4 v03).
+
+## Nachtrag 2026-12-23 (nach der W4-v04-Produktion): grosse L mit Gate-Log
+`results/261223 PHY058 post-hoc O2 impact report.{json,txt}`, Teil (a), Abstand
+X_R - X_Fluss je L (nachtraeglich):
+- alte Regel (PHY049): +0.003 (L=48), +0.014 (96), +0.028 (144), +0.038 (192)
+- feste Clusterzahl (PHY056): -0.007 (48), -0.006 (108), -0.007 (160), -0.002 (240)
+
+Die Pilot-Aussage zu R ist damit belegt: der Fehler im Verhaeltnis waechst mit L.
+Vorbehalt: der Vergleich nutzt den v04-Fluss als Bezug.

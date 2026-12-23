@@ -1,6 +1,7 @@
 """PHY058 (nachtraeglich) und Waechter gegen Rueckfall in Befund O2."""
 from __future__ import annotations
 
+import json
 import re
 from pathlib import Path
 
@@ -71,3 +72,60 @@ def test_matching_recovers_injected_temperature(tc):
 def test_legacy_square_control_is_recovered():
     r = p58.legacy_refit("square")
     assert abs(r["Tc"] / r["reference"] - 1) < 2e-3
+
+
+def test_cubic_flow_reduces_to_registered_flow_and_recovers_truth():
+    rng = np.random.default_rng(7)
+    c = p56.CAMPAIGNS["honeycomb"]
+    pt = _points(0.566, 0.8, 1.4, c["t_grid"], list(c["ladder"]), rng)
+    par = {"Tc": 0.566, "a": 0.8, "l0": 1.4, "q": 5.0, "r": -10.0}
+    diff = p58.flow_cubic(pt["L"], pt["T"], {**par, "g": 0.0}) - p54.flow_x(
+        pt["L"], pt["T"], par)
+    assert np.max(np.abs(diff)) < 1e-6
+    true_g = {**par, "g": 0.5}
+    pt["xy"] = p58.flow_cubic(pt["L"], pt["T"], true_g) + pt[
+        "se_y_s"] * rng.standard_normal(len(pt["L"]))
+    r = p58.fit_flow_cubic(pt, par)
+    assert not r["at_bound"]
+    assert abs(r["Tc"] - 0.566) < 4 * r["se"]
+
+
+RES = SRC.parent / "results"
+
+
+def _json(name):
+    return json.loads((RES / name).read_text(encoding="utf-8"))
+
+
+def test_committed_v04_products_stay_bound_to_the_frozen_code():
+    h, k = (_json(p56.CAMPAIGNS[c]["file"]) for c in ("honeycomb", "control"))
+    p56.validate(h)
+    p56.validate(k)
+    assert h["complete"] and k["complete"]
+    sha = h["provenance"]["source_sha256"]
+    assert sha == {f: p56._sha(f) for f in p56.FINGERPRINT}
+    assert h["provenance"]["spec_sha256"] == p56._sha(p56.SPEC)
+    for f in p56.KERNEL_FILES:
+        assert k["provenance"]["source_sha256"][f] == sha[f]
+
+
+def test_committed_verdict_follows_from_product():
+    p57 = conftest._load("phy057_posthoc",
+                         "261223 PHY057 w4 v04 adjudication v01.py")
+    rep = _json("261223 PHY057 w4 v04 adjudication report.json")
+    prim = p56.estimate(
+        p56.points(_json(p56.CAMPAIGNS["honeycomb"]["file"])),
+        p56.PRIMARY, p56.CAMPAIGNS["honeycomb"]["tc0"])
+    assert abs(prim["Tc"] - rep["T_BKT"]) < 1e-6
+    assert len(rep["gates"]) == 8
+    assert p57.decide(rep["T_BKT"], rep["sigma_tot"],
+                      rep["gates"]) == rep["verdict"] == "LOW_POSITION"
+
+
+def test_audit_o2_report_is_the_scale_4_run():
+    # Der CLI-Standard (scale=1) wuerde diesen Report ueberschreiben.
+    assert _json("261223 PHY055 wolff stopping-rule audit report.json")[
+        "overall_pass"] is True
+    txt = (RES / "261223 PHY055 wolff stopping-rule audit report.txt"
+           ).read_text(encoding="utf-8")
+    assert "scale=4" in txt
