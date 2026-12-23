@@ -35,7 +35,7 @@ AREA_HONEYCOMB = 3.0 * math.sqrt(3.0) / 4.0
 T_SPLIT = 0.570            # Mitte zwischen W4-v02-Lage und Literatur-Lage
 CONTROL_TOL = 0.0020       # |Tc_control/0.89294 - 1|
 Z_HOT_RMS_MAX = 1.35
-CONS_TOL = 0.010           # |<X_R - X_Y>| (zuzueglich 3 SE)
+CONS_TOL = 0.005           # |<X_R-X_Y>_honeycomb - <X_R-X_Y>_control| + 3 SE
 REFERENCES = {             # Wert, Fehler, Herkunft
     "W4_v02_repo": (0.5649, 0.0040, "PHY046, Stoppregel O2 verzerrt"),
     "HT_series_a": (0.5675, 0.0013, "1/(2*0.881(2)); Konvention erschlossen"),
@@ -59,24 +59,31 @@ def adjudicate(prod: dict, control: dict, audit: dict) -> dict:
     for d, c in ((prod, "honeycomb"), (control, "control")):
         if d["campaign"] != c:
             raise ValueError("wrong product")
-    same_code = (prod["provenance"]["source_sha256"]
-                 == control["provenance"]["source_sha256"])
+    sp, sc = (d["provenance"]["source_sha256"] for d in (prod, control))
+    same_kernel = all(sp.get(f) == sc.get(f) is not None
+                      for f in _p56.KERNEL_FILES)
+    frozen = (sp == {f: _p56._sha(f) for f in _p56.FINGERPRINT}
+              and prod["provenance"].get("spec_sha256")
+              == _p56._sha(_p56.SPEC))
     h, k = _p56.analyse(prod), _p56.analyse(control)
     delta = k["primary"]["Tc"] / _p56.T_SQUARE_REF - 1.0
     tc = h["primary"]["Tc"]
     s_ctrl = abs(delta) * tc
     sigma = math.sqrt(h["sigma_stat"] ** 2 + h["sigma_syst"] ** 2 + s_ctrl ** 2)
-    cons = h["consistency"]
+    cons, cc = h["consistency"], k["consistency"]
+    d_cons = cons["mean_diff"] - cc["mean_diff"]
+    d_se = math.hypot(cons["se"], cc["se"])
     gates = {
+        "G0_ESTIMATOR_FROZEN": frozen,
         "G1_AUDIT_O2_PASS": audit["overall_pass"] is True,
-        "G2_SAME_CODE_AS_CONTROL": same_code,
+        "G2_SAME_KERNEL_AS_CONTROL": same_kernel,
         "G3_CONTROL_RECOVERS_SQUARE": abs(delta) <= CONTROL_TOL,
         "G4_FIT_OK": (h["primary"]["chi2_dof"] <= _p56.MAX_CHI2_DOF
                       and not h["primary"]["at_bound"]),
         "G5_SIGMA_TOT": sigma <= _p56.SIGMA_MAX,
         "G6_COLD_HOT": h["z_hot_rms"] <= Z_HOT_RMS_MAX,
-        "G7_RATIO_CHANNEL_CONSISTENT": (abs(cons["mean_diff"])
-                                        <= CONS_TOL + 3.0 * cons["se"]),
+        "G7_RATIO_CHANNEL_CONSISTENT": (abs(d_cons)
+                                        <= CONS_TOL + 3.0 * d_se),
     }
     site = _p56.points(prod, k_scale=AREA_HONEYCOMB)
     p = h["points"]
@@ -85,7 +92,7 @@ def adjudicate(prod: dict, control: dict, audit: dict) -> dict:
     w = [1.0 / (p["se_r_s"][i] ** 2 + site["se_y_s"][i] ** 2) for i in n]
     d = [p["xr"][i] - site["xy"][i] for i in n]
     md = sum(a * b for a, b in zip(w, d)) / sum(w)
-    o1 = {"per_area_mean_diff": cons["mean_diff"],
+    o1 = {"control_mean_diff": cc["mean_diff"], "per_area_mean_diff": cons["mean_diff"],
           "per_site_mean_diff": md, "per_site_se": sum(w) ** -0.5,
           "per_site_z": md * sum(w) ** 0.5}
     return {
@@ -115,7 +122,7 @@ def to_text(r: dict) -> str:
          f"Kontrolle {r['sigma_control']:.5f})",
          f"VERDIKT: {r['verdict']}",
          f"Fit: chi2/dof {h['primary']['chi2_dof']:.2f}, "
-         f"n={h['primary']['n']}, p={[round(v, 4) for v in h['primary']['p']]}",
+         f"n={h['primary']['n']}, p={ {k: round(v, 4) for k, v in h['primary']['p'].items()} }",
          "Varianten: " + ", ".join(f"{k} {v['Tc']:.5f}"
                                    for k, v in h["variants"].items()),
          f"Kontrolle square: {c['Tc']:.5f} (Soll {c['reference']:.5f}, "
@@ -126,7 +133,8 @@ def to_text(r: dict) -> str:
           f"{v['note']}" for k, v in r["references"].items()]
     q = r["normalization_O1"]
     o.append("--- Audit O1 normierungsfrei: <X_R - X_Y> ---")
-    o.append(f"  per Flaeche {q['per_area_mean_diff']:+.4f}   per Site "
+    o.append(f"  per Flaeche {q['per_area_mean_diff']:+.4f} "
+             f"(Kontrolle {q['control_mean_diff']:+.4f})   per Site "
              f"{q['per_site_mean_diff']:+.4f} +- {q['per_site_se']:.4f} "
              f"(z={q['per_site_z']:+.0f})")
     return "\n".join(o) + "\n"

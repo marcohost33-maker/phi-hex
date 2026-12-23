@@ -56,6 +56,8 @@ FINGERPRINT = (
     "src/261223 PHY055 wolff stopping-rule audit v01.py",
     "src/261223 PHY056 w4 v04 unbiased helicity rg-flow v01.py",
 )
+# Code, der die Messwerte erzeugt (muss in Kontrolle und Produktion gleich sein)
+KERNEL_FILES = FINGERPRINT[:2] + FINGERPRINT[3:4]
 SPEC = "spec/261223 PHI HEX w4 honeycomb preregistration v04 rg-flow.md"
 N_SEEDS = 16
 N_THERM = 400          # Sweeps
@@ -77,14 +79,17 @@ CAMPAIGNS = {
         "file": "261223 PHY056 honeycomb w4 v04 production.json"},
 }
 # Schaetzer (am Kontrollgitter festgelegt, Spec v04 Abschnitt 4)
-PRIMARY = {"l_min": 48, "x_lo": -0.05, "x_hi": 0.20, "n_par": 4}
+_B = _p54.BASE
+PRIMARY = {"l_min": 48, "x_lo": -0.05, "x_hi": 0.20, "free": _B}
 VARIANTS = {
     "lmin_32": {**PRIMARY, "l_min": 32},
     "lmin_70": {**PRIMARY, "l_min": 70},
     "x_hi_0.15": {**PRIMARY, "x_hi": 0.15},
     "x_lo_0": {**PRIMARY, "x_lo": 0.0},
     "x_lo_-0.10": {**PRIMARY, "x_lo": -0.10},
-    "scheme_c": {**PRIMARY, "n_par": 5},
+    "cubic_w": {**PRIMARY, "free": _B + ("w",)},
+    "cubic_no_r": {**PRIMARY, "free": _B[:4] + ("w",)},
+    "lattice_e": {**PRIMARY, "free": _B + ("e",)},
 }
 MAX_CHI2_DOF = 2.0
 SIGMA_MAX = 0.002
@@ -224,7 +229,7 @@ def estimate(p: dict, cfg: dict, tc0: float, x=None) -> dict:
     m = ((p["L"] >= cfg["l_min"]) & (p["xy"] > cfg["x_lo"])
          & (p["xy"] < cfg["x_hi"]))
     r = _p54.fit_flow(p["L"][m], p["T"][m], x[m], p["se_y_s"][m], tc0,
-                      cfg["n_par"])
+                      cfg["free"])
     r["n"] = int(m.sum())
     return r
 

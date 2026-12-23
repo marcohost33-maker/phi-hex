@@ -477,3 +477,12 @@ die aktuellen Bytes auf dem W4-Haertungs-Branch.
 | 00DED212559DA640 | 2026-12-23 | src | repo-native: `src/261223 PHY056 w4 v04 unbiased helicity rg-flow v01.py` (Kampagnen control/honeycomb und Schaetzer W4 v04) |
 | 48492C84290CC35E | 2026-12-23 | src | repo-native: `src/261223 PHY057 w4 v04 adjudication v01.py` (Adjudikation W4 v04) |
 | F08E7C351AA62E2F | 2026-12-23 | tests | repo-native: `tests/test_phy054_057_w4_v04.py` (Tests PHY054-057) |
+| 09A0C9B9A4D7E181 | 2026-12-23 | src | repo-native: `src/261223 PHY054 gauss torus reference and rg-flow estimator v01.py` (Schaetzer mit l0(T); supersediert vorherige Zeile fuer diesen Pfad) |
+| F679830E2E43CFF2 | 2026-12-23 | src | repo-native: `src/261223 PHY056 w4 v04 unbiased helicity rg-flow v01.py` (Schaetzer am Kontrollgitter eingefroren; supersediert vorherige Zeile fuer diesen Pfad) |
+| E8F027FC844FCFBB | 2026-12-23 | src | repo-native: `src/261223 PHY057 w4 v04 adjudication v01.py` (Gates G0-G7; supersediert vorherige Zeile fuer diesen Pfad) |
+| 40A78CD3457DED30 | 2026-12-23 | tests | repo-native: `tests/test_phy054_057_w4_v04.py` (Tests an eingefrorenen Schaetzer angepasst; supersediert vorherige Zeile fuer diesen Pfad) |
+| 80FABBB3BCDDCF5D | 2026-12-23 | spec | repo-native: `spec/261223 PHI HEX O2 wolff stopping rule v01.md` (Befund Audit O2) |
+| 5065041C0A9A9A38 | 2026-12-23 | spec | repo-native: `spec/261223 PHI HEX w4 honeycomb preregistration v04 rg-flow.md` (Vorregistrierung W4 v04, vor den Honeycomb-Daten) |
+| 9165DF1CA6AF800E | 2026-12-23 | results | repo-native: `results/261223 PHY055 wolff stopping-rule audit report.json` (Audit O2, scale=4, OVERALL PASS) |
+| 8F87A16094BA31F2 | 2026-12-23 | results | repo-native: `results/261223 PHY055 wolff stopping-rule audit report.txt` (Textfassung Audit O2) |
+| 67525E326DB16204 | 2026-12-23 | results | repo-native: `results/261223 PHY056 square-skew control production.json` (Kontrollkampagne 6 L x 11 T x 16 Seeds, Wall 1857 s; Schaetzerdateien im Produkt = Stand 238f44c, Kernel unveraendert) |

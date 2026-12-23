@@ -18,6 +18,10 @@ p56 = p57._p56
 p55, p54 = p56._p55, p56._p54
 
 
+def _p(tc, a, l0, q):
+    return {"Tc": tc, "a": a, "l0": l0, "q": q, "r": -5.0 if q else 0.0}
+
+
 # ------------------------------------------------------------------ PHY054
 def test_hasenbusch_constants_and_modular_invariance():
     assert all(p54.self_check().values())
@@ -54,12 +58,12 @@ def test_inversions_round_trip():
 def test_flow_solves_kosterlitz_equation_and_critical_limit():
     ell = np.linspace(3, 6, 2001)
     for T in (0.55, 0.57):
-        p = (0.56, 1.0, 1.2, 0.0)
+        p = _p(0.56, 1.0, 1.2, 0.0)
         x = p54.flow_x(np.exp(ell), T, p)
         t = (0.56 - T) / 0.56
         res = np.gradient(x, ell, edge_order=2) + 2 * (x ** 2 - t)
         assert np.max(np.abs(res)) < 1e-5
-    x = float(p54.flow_x(100, 0.56, (0.56, 1.0, 1.2, 0.0)))
+    x = float(p54.flow_x(100, 0.56, _p(0.56, 1.0, 1.2, 0.0)))
     assert x == pytest.approx(1 / (2 * (math.log(100) + 1.2)), rel=1e-6)
 
 
@@ -70,7 +74,7 @@ def test_estimator_recovers_both_hypotheses(tc):
         list(c["ladder"]), c["t_grid"], indexing="ij"))
     rng = np.random.default_rng(3)
     se = np.full(len(L), 1e-3)
-    x = p54.flow_x(L, T, (tc, 0.8, 1.4, 5.0)) + se * rng.standard_normal(len(L))
+    x = p54.flow_x(L, T, _p(tc, 0.8, 1.4, 5.0)) + se * rng.standard_normal(len(L))
     r = p56.estimate({"L": L, "T": T, "xy": x, "se_y_s": se}, p56.PRIMARY, 0.57)
     assert abs(r["Tc"] - tc) < 4 * r["se"] < 1e-3
 
@@ -78,6 +82,8 @@ def test_estimator_recovers_both_hypotheses(tc):
 def test_fit_and_se_fail_closed():
     with pytest.raises(ValueError):
         p54.fit_flow([1, 2], [1, 1], [0, 0], [1, 1], 0.5)
+    with pytest.raises(ValueError):
+        p54.fit_flow([1] * 9, [1] * 9, [0] * 9, [1] * 9, 0.5, ("a", "Tc"))
     with pytest.raises(ValueError):
         p54.smooth_se([8, 8], [1, 2], [0.1, 0.0], 16)
 
@@ -144,7 +150,7 @@ def _product(camp, tc, bias=0.0):
     for L in c["ladder"]:
         for j in p56.jobs_for(camp, L):
             tau = p56._tau(c["lattice"], L)
-            x = float(p54.flow_x(L, j[2], (tc, 0.9, 1.3, 3.0)))
+            x = float(p54.flow_x(L, j[2], _p(tc, 0.9, 1.3, 3.0)))
             k = p54.K_BKT * (1 + x)
             rows.append({
                 "lattice": c["lattice"], "L": L, "T": j[2], "seed": j[7],
@@ -154,7 +160,9 @@ def _product(camp, tc, bias=0.0):
                 "g_half": 0.5 * (p54.corr_ratio(k * (1 + bias), tau)
                                  + 1e-3 * rng.standard_normal())})
     return {"campaign": camp, "lattice": c["lattice"], "complete": True,
-            "rows": rows, "provenance": {"source_sha256": {"a": "b"}}}
+            "rows": rows, "provenance": {
+                "source_sha256": {f: p56._sha(f) for f in p56.FINGERPRINT},
+                "spec_sha256": p56._sha(p56.SPEC)}}
 
 
 @pytest.fixture(scope="module")
@@ -183,9 +191,14 @@ def test_gates_block_verdict(products):
     assert p57.adjudicate(h, c, {"overall_pass": False})[
         "verdict"] == "INCONCLUSIVE"
     c2 = copy.deepcopy(c)
-    c2["provenance"]["source_sha256"] = {"a": "x"}
+    c2["provenance"]["source_sha256"][p56.KERNEL_FILES[-1]] = "x"
     r = p57.adjudicate(h, c2, {"overall_pass": True})
-    assert not r["gates"]["G2_SAME_CODE_AS_CONTROL"]
+    assert not r["gates"]["G2_SAME_KERNEL_AS_CONTROL"]
+    assert r["verdict"] == "INCONCLUSIVE"
+    h2 = copy.deepcopy(h)
+    h2["provenance"]["spec_sha256"] = "x"
+    r = p57.adjudicate(h2, c, {"overall_pass": True})
+    assert not r["gates"]["G0_ESTIMATOR_FROZEN"]
     assert r["verdict"] == "INCONCLUSIVE"
     r = p57.adjudicate(_product("honeycomb", 0.5661, 0.06), c,
                        {"overall_pass": True})

@@ -9,7 +9,8 @@ OHNE freie Parameter
   G(1/2)/G(1/4)     = |th1(1/2)/th1(1/4)|^(-1/(2 pi K)) * W(1/2)/W(1/4)
 Umkehrung liefert je Observable K_eff(L,T) und X = pi K_eff/2 - 1. Am
 BKT-Punkt gilt X -> 0 mit X = 1/(2 ln L + C); daneben die integrierte
-Kosterlitz-Gleichung dX/dl = -2 (X^2 - t), t = a u (1 + q u), u = (Tc-T)/Tc.
+Kosterlitz-Gleichung dX/dl = -2 (X^2 - t), t = a u (1 + q u), u = (Tc-T)/Tc,
+l = ln L + l0 + r u.
 
 Orakel (Tests): Hasenbusch 2005 (cond-mat/0502556) fuer tau = i,
 0.63650817819 und Steigung 0.318899454; endliches harmonisches
@@ -75,18 +76,27 @@ def x_from_ratio(ratio: float, tau: complex) -> float:
     return math.pi * k / 2.0 - 1.0
 
 
-def flow_x(L, T, p):
-    """X(L,T); p = (Tc, a, l0, q[, c]); c: Schema-Term c (X^2 - t)."""
+TERMS = ("Tc", "a", "l0", "q", "r", "w", "e")
+_START = {"q": 0.0, "r": 0.0, "w": 0.0, "e": 0.0}
+_SCALE = {"a": 1.0, "l0": 1.0, "q": 3.0, "r": 5.0, "w": 1.0, "e": 20.0}
+_BOUND = {"a": (1e-3, 20.0), "l0": (-2.0, 20.0), "q": (-50.0, 50.0),
+          "r": (-100.0, 100.0), "w": (-50.0, 50.0), "e": (-500.0, 500.0)}
+BASE = ("Tc", "a", "l0", "q", "r")
+
+
+def flow_x(L, T, p: dict):
+    """X(L,T). Tc, a, l0 Pflicht; q: Kruemmung von t(T); r: l0 -> l0 + r u
+    (l0 ist nicht-universell und glatt in T); w: w X^3 (hoehere Ordnung des
+    Schemas); e: e/L^2 (Gitterkorrektur)."""
     L, T = np.asarray(L, float), np.asarray(T, float)
-    u = (p[0] - T) / p[0]
-    q = p[3] if len(p) > 3 else 0.0
-    t = p[1] * u * (1.0 + q * u)
-    ell = np.log(L) + p[2]
+    u = (p["Tc"] - T) / p["Tc"]
+    t = p["a"] * u * (1.0 + p.get("q", 0.0) * u)
+    ell = np.log(L) + p["l0"] + p.get("r", 0.0) * u
     s = np.sqrt(np.abs(t)) + 1e-9
     arg = 2.0 * s * ell
     x = np.where(t > 0, s / np.tanh(np.maximum(arg, 1e-12)),
                  s / np.tan(np.clip(arg, 1e-12, 3.1)))
-    return x + p[4] * (x * x - t) if len(p) > 4 else x
+    return x + p.get("w", 0.0) * x ** 3 + p.get("e", 0.0) / L ** 2
 
 
 def smooth_se(L, T, se, n_seeds: int) -> np.ndarray:
@@ -106,33 +116,37 @@ def smooth_se(L, T, se, n_seeds: int) -> np.ndarray:
     return out
 
 
-def fit_flow(L, T, x, se, tc0: float, n_par: int = 4) -> dict:
-    """Gewichteter LSQ-Fit des RG-Flusses. n_par 3 (q=0), 4, 5 (mit c)."""
-    if n_par not in (3, 4, 5):
-        raise ValueError("n_par must be 3, 4 or 5")
+def fit_flow(L, T, x, se, tc0: float, free=BASE) -> dict:
+    """Gewichteter LSQ-Fit des RG-Flusses in den Parametern `free`."""
+    free = tuple(free)
+    if free[:3] != TERMS[:3] or not set(free) <= set(TERMS) or len(
+            set(free)) != len(free):
+        raise ValueError("free must start with Tc, a, l0 and use TERMS once")
     L, T, x, se = (np.asarray(v, float) for v in (L, T, x, se))
-    if len(x) <= n_par:
+    if len(x) <= len(free):
         raise ValueError("too few points")
     if not all(np.all(np.isfinite(v)) for v in (L, T, x, se)) or np.any(se <= 0):
         raise ValueError("non-finite input or non-positive SE")
-    scale = np.array([0.01 * tc0, 1.0, 1.0, 3.0, 1.0])[:n_par]
+    scale = [0.01 * tc0] + [_SCALE[k] for k in free[1:]]
+    bnd = [(0.8 * tc0, 1.2 * tc0)] + [_BOUND[k] for k in free[1:]]
     best = None
     for a0 in (0.8, 1.6):
         for l0 in (0.5, 1.5):
-            p0 = np.array([tc0, a0, l0, 0.0, 0.0])[:n_par]
-            lo = np.array([0.8 * tc0, 1e-3, -2.0, -50.0, -5.0])[:n_par]
-            hi = np.array([1.2 * tc0, 20.0, 20.0, 50.0, 5.0])[:n_par]
-            r = least_squares(lambda p: (flow_x(L, T, p) - x) / se, p0,
-                              x_scale=scale, bounds=(lo, hi))
+            st = {**_START, "Tc": tc0, "a": a0, "l0": l0}
+            r = least_squares(
+                lambda v: (flow_x(L, T, dict(zip(free, v))) - x) / se,
+                [st[k] for k in free], x_scale=scale,
+                bounds=tuple(zip(*bnd)))
             if r.success and (best is None or r.cost < best.cost):
                 best = r
     if best is None:
         raise RuntimeError("flow fit did not converge")
     cov = np.linalg.pinv(best.jac.T @ best.jac)
-    dof = len(x) - n_par
-    return {"p": [float(v) for v in best.x], "Tc": float(best.x[0]),
-            "se": float(math.sqrt(cov[0, 0])), "chi2": float(2 * best.cost),
-            "dof": dof, "chi2_dof": float(2 * best.cost / dof),
+    dof = len(x) - len(free)
+    return {"p": {k: float(v) for k, v in zip(free, best.x)},
+            "Tc": float(best.x[0]), "se": float(math.sqrt(cov[0, 0])),
+            "chi2": float(2 * best.cost), "dof": dof,
+            "chi2_dof": float(2 * best.cost / dof),
             "at_bound": bool(np.any(best.active_mask))}
 
 
