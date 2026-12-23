@@ -33,8 +33,9 @@ Adjudikation durch PHY057: **LOW_POSITION**, G0 bis G7 PASS. Finding, kein Bestw
   nach Beginn der Produktion, aber vor Auswertung der Honeycomb-Daten. Beide nicht im Verdikt.
 
 ### Belege
-- Tests 566/566 PASS (`pytest -m "not slow"`, 4 deselected; verified 2026-12-24 UTC; ein Doku-Gate
-  war im Gesamtlauf rot (Schreibweise der Referenztabelle), README korrigiert und Gate einzeln gruen).
+- Gesamtlauf `pytest -m "not slow"` 2026-12-23/24 UTC: 565 PASS, 1 FAIL, 4 deselected. Der Fehler
+  war das Doku-Gate `test_phy041_doc_drift.py` (Schreibweise der Referenztabelle im README);
+  README korrigiert, Gate danach einzeln PASS.
 
 ## [2026-11-21] Zwei Codex-Befunde nach dem Merge von #75 behoben
 
