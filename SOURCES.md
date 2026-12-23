@@ -472,3 +472,8 @@ die aktuellen Bytes auf dem W4-Haertungs-Branch.
 | 1F7C7CAA3F8638C8 | 2026-11-21 | tests | repo-native: `tests/test_phy044_wl_calibration.py` (+ Rezept-Toleranz der gewaehlten Variante, WL-Kostenskalierung, Variantentabelle; supersediert vorherige Zeile fuer diesen Pfad) |
 | 9145FB1ECD081414 | 2026-11-21 | tests | repo-native: `tests/test_phy051_area_crosscheck.py` (Pool-Test: Delegation an PHY045.job_pool, kein fork auf macOS, fork unter Linux; supersediert vorherige Zeile fuer diesen Pfad) |
 | B0B9E42E1631CA6B | 2026-11-21 | tests | repo-native: `tests/test_codex75_review_findings.py` (+ PHY051 in Pool-Quelltextschranke und Forkserver-Ende-zu-Ende-Test; supersediert vorherige Zeile fuer diesen Pfad) |
+| F3989682A73F1718 | 2026-12-23 | src | repo-native: `src/261223 PHY054 gauss torus reference and rg-flow estimator v01.py` (exakte Gauss-Torus-Referenzen, RG-Fluss-Schaetzer; Orakel Hasenbusch 2005) |
+| D9E15579256C0182 | 2026-12-23 | src | repo-native: `src/261223 PHY055 wolff stopping-rule audit v01.py` (Audit O2 Wolff-Stoppregel, verzerrungsfreier Kernel, VAL-BIT) |
+| 00DED212559DA640 | 2026-12-23 | src | repo-native: `src/261223 PHY056 w4 v04 unbiased helicity rg-flow v01.py` (Kampagnen control/honeycomb und Schaetzer W4 v04) |
+| 48492C84290CC35E | 2026-12-23 | src | repo-native: `src/261223 PHY057 w4 v04 adjudication v01.py` (Adjudikation W4 v04) |
+| F08E7C351AA62E2F | 2026-12-23 | tests | repo-native: `tests/test_phy054_057_w4_v04.py` (Tests PHY054-057) |
