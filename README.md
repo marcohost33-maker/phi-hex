@@ -33,12 +33,12 @@ Mess-Gates: die Neu-Rechnungen PHY028/PHY039/PHY040 vom 2026-07-10 melden
 `OVERALL: FAIL` (1%-Validierungsanker, Dip ausserhalb des T-Fensters bzw.
 Finite-Size-Befund; siehe Audit-Hinweis unter *Mess-Stand*).
 Letztes Release: `v0.2.1` (2026-06-19); dieses README beschreibt den
-neueren Stand bis PHY058 (2026-12-23), der noch nicht als Release markiert ist.
+neueren Stand bis PHY060 (2026-12-24), der noch nicht als Release markiert ist.
 Zitieren: siehe [Zitieren](#zitieren).
 
 > **Status:** Forschungs-Repo (oeffentlich seit 2026-08-17) | XY/BKT-Physik auf Dreiecks-, Honeycomb- und Kagome-Gittern.  
 > **Lizenz:** Apache-2.0 | **Lineage/Provenance:** siehe `SOURCES.md`.  
-> **Aktueller Mess-Stand (2026-12-23):** W4 v04 honeycomb: T_BKT = 0.5661 +/- 0.0007 (Verdikt LOW_POSITION, vorregistriert; **FINDING, kein Bestwert**, Cross-Family-Review offen), siehe *W4 v04*. Audit O2: die alte Wolff-Stoppregel verzerrt.  
+> **Aktueller Mess-Stand (2026-12-24):** T_BKT honeycomb 0.5661 +/- 0.0007 (W4 v04), triangular 1.4646 +/- 0.0016, kagome 0.8151 +/- 0.0009 (W5); alle vorregistriert, alle Gates PASS, **FINDINGS, keine Bestwerte**, Cross-Family-Review offen. Triangular trifft die Hochtemperaturreihe (z = -0.33). Siehe *W5* und *W4 v04*. Audit O2: die alte Wolff-Stoppregel verzerrt.  
 > **Frueherer Review-Stand:** Review-Nachtrag 2026-08-08 (`spec/260710 ... v01.md` §4): Messpipeline erneut gegen unabhaengige Orakel defektfrei; PHY040-M3-Guard, Lint-Baseline-Pin, O8/O9 inventarisiert. PHY043 (Audit O1): konventionsfreier Quercheck triangular — qualitativ konsistent mit der Referenz-Lage, 1%-Diskriminierung unbewertet (siehe unten). Davor: Code-Audit 2026-07-10: P0-Geometrie-Fix im Quadratgitter (PHY028/039/040 neu gerechnet, V&V-Anker ehrlich auf ~1% herabgestuft), Pol-Guards in allen Paar-Schaetzern; PHY042/PR #20 als Pipeline-Finding, **kein neuer T_BKT-Bestwert** (Grenzen NR-PHY042-02/03).
 
 Phi-Hex untersucht das 2D-XY-Modell und BKT-Physik auf periodischen Gittern: Helicity-Modulus, Nelson-Kosterlitz-Sprung, Wolff-Cluster, Wang-Landau-DOS und Finite-Size-Scaling.
@@ -98,8 +98,9 @@ Lineage erhalten. Der aktuelle Ledger ist kein Min/Max-Akzeptanzband.
 
 ## Mess-Stand
 
-**Neuester Wert:** honeycomb T_BKT = 0.5661 +/- 0.0007 (W4 v04, PHY056/057, je Flaeche,
-verzerrungsfreier Kernel; Abschnitt *W4 v04*). Die folgende Tabelle ist der **aeltere**
+**Neueste Werte** (je Flaeche, verzerrungsfreier Kernel): honeycomb 0.5661 +/- 0.0007
+(Abschnitt *W4 v04*), triangular 1.4646 +/- 0.0016 und kagome 0.8151 +/- 0.0009
+(Abschnitt *W5*). Die folgende Tabelle ist der **aeltere**
 Stand (per Site, Wolff mit Stoppregel O2, kleine L) und bleibt als Lineage stehen.
 
 | Gitter | aktueller interner Stand | externe Einordnung | Methode |
@@ -391,8 +392,9 @@ square 0.8925, kagome 0.8153.
 
 **Grenzen.** (1) Finding, kein Bestwert: Cross-Family-Review fehlt. (2) Die Messung war
 nicht blind, erwartet war rund 0.566 (Spec Abschnitt 2). (3) LOW_POSITION sagt nichts ueber
-Fehler in publizierten Arbeiten; warum sie hoeher liegen, ist nicht geklaert. (4) Triangular
-und kagome sind nur Neu-Fits alter, leicht verzerrter Daten. (5) X_R und X_Upsilon
+Fehler in publizierten Arbeiten; warum sie hoeher liegen, ist nicht geklaert (ein Hinweis
+steht unter *W5*). (4) Triangular und kagome sind hier nur Neu-Fits alter, leicht verzerrter
+Daten; neu gemessen in *W5*. (5) X_R und X_Upsilon
 unterscheiden sich um -0.007 (honeycomb) und -0.010 (Quadratgitter); vermutlich Vortexterme hoeherer Ordnung,
 nicht bewiesen.
 
@@ -424,9 +426,58 @@ python "src/261223 PHY055 wolff stopping-rule audit v01.py" --scale 4
 PHY031, PHY045, PHY054, PHY055, PHY056 und die v04-Spec sind per SHA-256 an das Produkt
 gebunden: jede Aenderung laesst G0/G2 fallen. Korrekturen kommen als neue Datei.
 
-**Naechste Schritte:** Cross-Family-Review von W4 v04; triangular und kagome mit dem
-PHY055-Kernel neu messen (eigene Prereg); PHY057 beim naechsten Mal in den `FINGERPRINT`
-aufnehmen.
+## W5 (2026-12-24): T_BKT triangular und kagome
+
+Vertrag: `spec/261224 PHI HEX w5 triangular kagome preregistration v01.md`. Gate-Log:
+`results/261224 PHY059 w5 adjudication report.{json,txt}`. Gleicher Kernel und Schaetzer wie
+W4 v04; Messung, Schaetzer und Adjudikation stehen diesmal alle im `FINGERPRINT`.
+
+| Gitter | T_BKT | stat / Varianten / Kontrolle | chi2/dof | Verdikt | Gates |
+|---|---:|---:|---:|---|---|
+| triangular | 1.4646 +/- 0.0016 | 0.00015 / 0.00057 / 0.00152 | 0.90 | HIGH_POSITION (> 1.440) | G0 bis G7 PASS |
+| kagome | 0.8151 +/- 0.0009 | 0.00009 / 0.00027 / 0.00084 | 0.98 | LOW_POSITION (< 0.825) | G0 bis G7 PASS |
+
+| Vergleich | Wert | Abstand |
+|---|---:|---:|
+| triangular, Hochtemperaturreihe arXiv:0806.1496 | 1.4654 +/- 0.0017 | z = -0.3, **EXTERNAL_CONSISTENT** |
+| triangular, MC arXiv:1010.3075 | 1.4635 +/- 0.0013 | z = +0.5 |
+| triangular, Sorokin (zitiert in arXiv:2305.00651) | 1.418 +/- 0.002 | z = +18 |
+| kagome, arXiv:2501.07388 ("rough estimate") | 0.825, ohne Fehler | -1.2 % |
+
+Die Hochtemperaturreihe kommt ohne Monte Carlo, Torus und Upsilon aus. Sie ist damit eine
+Aussenprobe der Methode, die auch W4 v04 traegt. Normierungsfrei bestaetigt ist auf beiden
+Gittern Upsilon je Flaeche (Abweichung -0.010 und -0.008, Quadratgitter -0.010); je Site
+liegt sie bei +0.148 und -0.167.
+
+**Explorativ (PHY060, kein Verdikt):** Uebliche Rezepte liegen auf unseren eigenen Daten zu
+hoch. Der rohe Schnittpunkt mit 2T/pi liegt beim groessten L um +1.6 bis +1.7 % ueber T_BKT
+(alle vier Gitter, auch das bekannte Quadratgitter), die Extrapolation mit 1/ln^2 L auf den
+drei anderen um +0.3 bis +0.6 %. Das ist die Richtung und Groesse, um die publizierte
+honeycomb-Werte hoeher liegen; ein Nachweis fuer einzelne Arbeiten ist es nicht. **Nicht
+bestaetigt:** die vor den Daten notierte Hypothese, die per-Site-Normierung erzeuge 1.418.
+Sie zieht den Wert nach unten, aber nur auf 1.431 bis 1.439.
+
+**Grenzen.** (1) Findings, keine Bestwerte: Cross-Family-Review fehlt. (2) Nicht blind,
+erwartet waren 1.465 und 0.815 (Spec Abschnitt 2). (3) Der Fehler wird von der Kontrolle
+bestimmt (0.10 %), und die ist dieselbe wie in W4 v04: die drei Werte sind darin korreliert.
+(4) Literaturwerte aus Such-Auszuegen, nicht aus Volltexten. (5) Fuer kagome gibt es keine
+externe Referenz mit Fehlerangabe. (6) Laege triangular unter 1.4216, also auch bei 1.418,
+wuerde PHY059 abbrechen statt LOW_POSITION zu melden (Matching-Fenster und per-Site-Zeile
+ohne genug Temperaturen). Die Resultate betrifft das nicht; der Code ist an die Daten
+gebunden und bleibt so. Fuer den naechsten Lauf: T-Gitter tiefer beginnen.
+
+```bash
+python "src/261224 PHY059 w5 triangular kagome unbiased rg-flow v01.py" adjudicate  # < 1 min
+python "src/261224 PHY060 naive crossing bias diagnostic v01.py"
+```
+
+Neu messen (`triangular` rund 1.3 h, `kagome` rund 1.4 h, 4 Kerne) nur in einem eigenen
+Checkout ohne die eingecheckten Produkte, wie bei W4 v04. PHY059, PHY033, PHY058 und die
+W5-Spec sind ab jetzt ebenfalls per SHA-256 gebunden.
+
+**Naechste Schritte:** Cross-Family-Review von W4 v04 und W5; Kontrolle mit mehr Statistik und
+groesserem L neu messen (sie begrenzt den Fehler aller drei Werte); Volltexte der
+honeycomb-Arbeiten auf Gittergroessen und Fit-Form pruefen.
 
 ## Naechste Stufe nach PHY043 + Review-Nachtrag 2026-08-08
 

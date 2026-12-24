@@ -1,0 +1,38 @@
+PHY059 - W5 Adjudikation triangular / kagome
+Coworker Research / Coworkerz
+======================================================================
+--- triangular ---
+T_BKT = 1.46463 +- 0.00163  (stat 0.00015, Varianten 0.00057, Kontrolle 0.00152)
+VERDIKT: HIGH_POSITION (Trennwert 1.44)
+Fit: chi2/dof 0.90, n=56, z_hot rms 1.17
+Varianten: lmin_32 1.46440, lmin_70 1.46486, x_hi_0.15 1.46455, x_lo_0 1.46460, x_lo_-0.10 1.46470, cubic_w 1.46464, cubic_no_r 1.46520, lattice_e 1.46504, flow_g 1.46513, match_square 1.46456
+  [PASS] G0_CODE_AND_SPEC_FROZEN
+  [PASS] G1_AUDITS_PASS
+  [PASS] G2_SAME_KERNEL_AS_CONTROL
+  [PASS] G3_CONTROL_RECOVERS_SQUARE
+  [PASS] G4_FIT_OK
+  [PASS] G5_SIGMA_TOT
+  [PASS] G6_COLD_HOT
+  [PASS] G7_RATIO_CHANNEL_CONSISTENT
+  HT_series     1.4654  z=-0.33  -0.05 %  arXiv:0806.1496, J_c=0.6824(8)
+  MC_1010.3075  1.4635  z=+0.54  +0.08 %  arXiv:1010.3075, J_c=0.6833(6)
+  PHY051_repo   1.4635  z=+0.15  +0.08 %  Stoppregel O2 verzerrt
+  Sorokin       1.4180  z=+18.08  +3.29 %  Helicity; Normierung unbelegt
+  AUSSENPROBE HT-Reihe: EXTERNAL_CONSISTENT (z=-0.33)
+  <X_R - X_Y> per Flaeche -0.0101 (Kontrolle -0.0104), per Site +0.1480
+--- kagome ---
+T_BKT = 0.81505 +- 0.00089  (stat 0.00009, Varianten 0.00027, Kontrolle 0.00084)
+VERDIKT: LOW_POSITION (Trennwert 0.825)
+Fit: chi2/dof 0.98, n=62, z_hot rms 0.95
+Varianten: lmin_24 0.81484, lmin_52 0.81515, x_hi_0.15 0.81494, x_lo_0 0.81505, x_lo_-0.10 0.81511, cubic_w 0.81509, cubic_no_r 0.81532, lattice_e 0.81521, flow_g 0.81526, match_square 0.81510
+  [PASS] G0_CODE_AND_SPEC_FROZEN
+  [PASS] G1_AUDITS_PASS
+  [PASS] G2_SAME_KERNEL_AS_CONTROL
+  [PASS] G3_CONTROL_RECOVERS_SQUARE
+  [PASS] G4_FIT_OK
+  [PASS] G5_SIGMA_TOT
+  [PASS] G6_COLD_HOT
+  [PASS] G7_RATIO_CHANNEL_CONSISTENT
+  Okabe_Otsuka  0.8250  z=  -    -1.21 %  arXiv:2501.07388, grobe Schaetzung
+  PHY033_repo   0.8479  z=  -    -3.87 %  per Site, Stoppregel O2
+  <X_R - X_Y> per Flaeche -0.0082 (Kontrolle -0.0104), per Site -0.1667

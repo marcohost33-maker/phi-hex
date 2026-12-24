@@ -3,6 +3,38 @@
 Alle nennenswerten Aenderungen an Konventionen, Engine und Mess-Stand.
 Format lose an Keep-a-Changelog angelehnt.
 
+## [2026-12-24] W5: T_BKT triangular 1.4646(16), kagome 0.8151(9)
+
+Vorregistriert in `f492583`, Produktion 2 x 1248 Zeilen, Wall 4526 s und 4917 s, Adjudikation
+durch PHY059: triangular **HIGH_POSITION**, kagome **LOW_POSITION**, je G0 bis G7 PASS.
+Findings, keine Bestwerte.
+
+### Added
+- PHY059 (Gitter, Messung, Schaetzer, Adjudikation; alles im `FINGERPRINT`), Geometrie-Audit,
+  Spec W5, Tests `test_phy059_w5.py`, `test_phy059_w5_products.py`.
+- PHY060 (explorativ: Versatz ueblicher Helicity-Rezepte), Test `test_phy060_naive_crossing.py`.
+
+### Findings
+- Aussenprobe: triangular trifft die Hochtemperaturreihe 1.4654(17) mit z = -0.33.
+- Upsilon je Flaeche auf beiden Gittern normierungsfrei bestaetigt.
+- **Negativ:** die per-Site-Normierung erklaert 1.418 nicht (sie gibt 1.431 bis 1.439).
+
+### Offengelegt
+- Der Prereg-Commit entstand vor dem Messbeginn, der erste Push schlug aber fehl; auf GitHub
+  lag er erst rund 10 s nach Start. Erster Datenblock fertig nach 156 s.
+- Vor den Daten behoben: das Matching aus PHY058 war am Rand des T-Gitters bis 0.45 % falsch
+  (synthetisch, honeycomb-Wert unveraendert); tief ungeordnete Zellen brachen die Umkehrung ab.
+- Codex-Befund #86, bestaetigt: die Adjudikation bricht ab, wenn triangular unter 1.4216 laege
+  (Matching ohne 5. Temperatur; dazu die diagnostische per-Site-Zeile bei 1.418). Der eigene
+  Test mit 1.4235 lag knapp darueber. Fail-closed und ohne Wirkung auf die Resultate (je 7
+  Temperaturen im Fenster); PHY059 bleibt eingefroren, ein Test haelt die Grenze fest.
+- Honeycomb- und Quadratgitter-Teil von PHY060 lief vor, der triangular/kagome-Teil nach der
+  Adjudikation.
+
+### Belege
+- Gesamtlauf `pytest -m "not slow"` 2026-12-24 UTC (in vier Teilen): 595 PASS, 4 deselected;
+  danach ein Test ergaenzt, `test_phy059_w5_products.py` 4/4 PASS.
+
 ## [2026-12-23] W4 v04: T_BKT honeycomb 0.5661(7), Audit O2 Wolff-Stoppregel
 
 Vorregistriert in `869b960` (vor den Daten), Produktion 1248/1248 Zeilen, Wall 4710 s,

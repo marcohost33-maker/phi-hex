@@ -501,3 +501,25 @@ die aktuellen Bytes auf dem W4-Haertungs-Branch.
 | 40B78B82C885FCD8 | 2026-12-23 | results | repo-native: `results/261223 PHY057 w4 v04 adjudication report.txt` (Textfassung) |
 | A9E60AC76CE83A6B | 2026-12-23 | results | repo-native: `results/261223 PHY058 post-hoc O2 impact report.json` (nachtraegliche Diagnose, Teile a-d) |
 | 932D816642881D0D | 2026-12-23 | results | repo-native: `results/261223 PHY058 post-hoc O2 impact report.txt` (Textfassung) |
+| 986B3097022616EF | 2026-12-24 | src | repo-native: `src/261224 PHY059 w5 triangular kagome unbiased rg-flow v01.py` (W5 Geometrie, Kampagnen, Schaetzer, Adjudikation; eingefroren ab Messbeginn) |
+| B80AF823AF651EA8 | 2026-12-24 | spec | repo-native: `spec/261224 PHI HEX w5 triangular kagome preregistration v01.md` (Vorregistrierung W5, vor den Daten) |
+| AB2FC9409755066C | 2026-12-24 | tests | repo-native: `tests/test_phy059_w5.py` (22 Tests) |
+| 15D392692B5237A4 | 2026-12-24 | results | repo-native: `results/261224 PHY059 geometry audit.json` (Geometrie-Audit L=16, PASS) |
+| 6CB3C9CF17D2FBC9 | 2026-12-24 | src | repo-native: `src/261224 PHY060 naive crossing bias diagnostic v01.py` (explorativ; per-Site-Hypothese triangular vor den W5-Daten notiert) |
+| 8542E94107F35708 | 2026-12-24 | tests | repo-native: `tests/test_phy060_naive_crossing.py` (4 Tests) |
+| B99FD04D2BD09164 | 2026-12-24 | results | repo-native: `results/261224 PHY059 triangular w5 production.json` (W5 triangular: UNVOLLSTAENDIGER Checkpoint, nicht auswertbar, L=32; supersediert fruehere Zeilen fuer diesen Pfad) |
+| A20DBA477FEBD19A | 2026-12-24 | results | repo-native: `results/261224 PHY059 triangular w5 production.json` (W5 triangular: UNVOLLSTAENDIGER Checkpoint, nicht auswertbar, L=32/48; supersediert fruehere Zeilen fuer diesen Pfad) |
+| 1172CBF7A1509A89 | 2026-12-24 | results | repo-native: `results/261224 PHY059 triangular w5 production.json` (W5 triangular: UNVOLLSTAENDIGER Checkpoint, nicht auswertbar, L=32/48/72; supersediert fruehere Zeilen fuer diesen Pfad) |
+| 4C9F10E018114BEE | 2026-12-24 | results | repo-native: `results/261224 PHY059 triangular w5 production.json` (W5 triangular: UNVOLLSTAENDIGER Checkpoint, nicht auswertbar, L=32/48/72/108; supersediert fruehere Zeilen fuer diesen Pfad) |
+| A820B2C4267BBB02 | 2026-12-24 | results | repo-native: `results/261224 PHY059 triangular w5 production.json` (W5 triangular: VOLLSTAENDIG, L=32/48/72/108/160/240; supersediert fruehere Zeilen fuer diesen Pfad) |
+| C28376973B893EB0 | 2026-12-24 | results | repo-native: `results/261224 PHY059 kagome w5 production.json` (W5 kagome: UNVOLLSTAENDIGER Checkpoint, nicht auswertbar, L=24/36; supersediert fruehere Zeilen fuer diesen Pfad) |
+| 41A706D9FC1315A1 | 2026-12-24 | results | repo-native: `results/261224 PHY059 kagome w5 production.json` (W5 kagome: UNVOLLSTAENDIGER Checkpoint, nicht auswertbar, L=24/36/52; supersediert fruehere Zeilen fuer diesen Pfad) |
+| 6F58C85564CD4C34 | 2026-12-24 | results | repo-native: `results/261224 PHY059 kagome w5 production.json` (W5 kagome: UNVOLLSTAENDIGER Checkpoint, nicht auswertbar, L=24/36/52/76; supersediert fruehere Zeilen fuer diesen Pfad) |
+| 3179CDB7E22967F9 | 2026-12-24 | results | repo-native: `results/261224 PHY059 kagome w5 production.json` (W5 kagome: UNVOLLSTAENDIGER Checkpoint, nicht auswertbar, L=24/36/52/76/112; supersediert fruehere Zeilen fuer diesen Pfad) |
+| 97D49C2349EEE6D1 | 2026-12-24 | results | repo-native: `results/261224 PHY059 kagome w5 production.json` (W5 kagome: VOLLSTAENDIG, L=24/36/52/76/112/168; supersediert fruehere Zeilen fuer diesen Pfad) |
+| D0696C080C7911F4 | 2026-12-24 | tests | repo-native: `tests/test_phy059_w5_products.py` (Bindung Produkt/Code/Verdikt W5) |
+| 393C2FD75A6B07A0 | 2026-12-24 | results | repo-native: `results/261224 PHY059 w5 adjudication report.json` (W5 Adjudikation, G0 bis G7 PASS auf beiden Gittern) |
+| 97C90DB77EB8848F | 2026-12-24 | results | repo-native: `results/261224 PHY059 w5 adjudication report.txt` (Textfassung) |
+| 5C58A0CA3610E515 | 2026-12-24 | results | repo-native: `results/261224 PHY060 naive crossing bias report.json` (explorativ) |
+| EA67F33D957F19AA | 2026-12-24 | results | repo-native: `results/261224 PHY060 naive crossing bias report.txt` (Textfassung) |
+| A29373C3B9CFA5C1 | 2026-12-24 | tests | repo-native: `tests/test_phy059_w5_products.py` (bekannte Grenze der Adjudikation ergaenzt; supersediert fruehere Zeile fuer diesen Pfad) |
