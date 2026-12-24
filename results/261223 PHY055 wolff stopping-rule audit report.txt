@@ -1,0 +1,25 @@
+PHY055 - Audit O2: Stoppregel des Wolff-Sweeps
+Coworker Research / Coworkerz, 2026-12-23
+======================================================================
+--- A: XY-Ring N=16, beta=2, exakt loesbar ---
+  target  bond_cos=0.71740+-0.00006 (z=+295.1)  g_quarter=0.30349+-0.00016 (z=+350.3)  g_half=0.17357+-0.00019 (z=+330.3)
+  fixed2  bond_cos=0.69927+-0.00015 (z=+0.1)  g_quarter=0.24907+-0.00027 (z=+0.5)  g_half=0.11181+-0.00025 (z=+0.5)
+  fixed5  bond_cos=0.69915+-0.00006 (z=-1.7)  g_quarter=0.24876+-0.00009 (z=-1.8)  g_half=0.11158+-0.00016 (z=-0.8)
+  local   bond_cos=0.69918+-0.00005 (z=-1.5)  g_quarter=0.24882+-0.00017 (z=-0.6)  g_half=0.11162+-0.00022 (z=-0.4)
+  exakt   bond_cos=0.69925  g_quarter=0.24892  g_half=0.11170
+--- B: 2D gegen Metropolis + Ueberrelaxation (local) ---
+  square    L=16 T=0.8929 target  Ups/T=0.72897+-0.00012 (z=+20.2)  R=0.92411+-0.00006
+  square    L=16 T=0.8929 fixed2  Ups/T=0.72525+-0.00015 (z=-1.2)  R=0.92360+-0.00011
+  square    L=16 T=0.8929 fixed5  Ups/T=0.72520+-0.00015 (z=-1.5)  R=0.92346+-0.00007
+  square    L=16 T=0.8929 local   Ups/T=0.72548+-0.00013 (z=+0.0)  R=0.92363+-0.00008
+  honeycomb L=16 T=0.57 target  Ups/T=0.70253+-0.00010 (z=+11.9)  R=0.92503+-0.00011
+  honeycomb L=16 T=0.57 fixed2  Ups/T=0.69989+-0.00018 (z=-0.8)  R=0.92503+-0.00012
+  honeycomb L=16 T=0.57 fixed5  Ups/T=0.70016+-0.00011 (z=+0.3)  R=0.92505+-0.00010
+  honeycomb L=16 T=0.57 local   Ups/T=0.70010+-0.00018 (z=+0.0)  R=0.92503+-0.00010
+--- Gates ---
+  [PASS] FIXED_AND_LOCAL_MATCH_EXACT_RING
+  [PASS] TARGET_RULE_FALSIFIED_ON_RING
+  [PASS] FIXED_MATCHES_LOCAL_2D
+  [PASS] TARGET_RULE_FALSIFIED_2D
+  OVERALL: PASS   Wall 406 s
+Hinweis: Lauf mit scale=4. Der erste volle Lauf (scale=1, gleiche Seeds) verfehlte nur TARGET_RULE_FALSIFIED_2D knapp (honeycomb z=+4.97 < 5, square +9.7); Schwellen unveraendert, Statistik vervierfacht.

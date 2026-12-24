@@ -33,12 +33,13 @@ Mess-Gates: die Neu-Rechnungen PHY028/PHY039/PHY040 vom 2026-07-10 melden
 `OVERALL: FAIL` (1%-Validierungsanker, Dip ausserhalb des T-Fensters bzw.
 Finite-Size-Befund; siehe Audit-Hinweis unter *Mess-Stand*).
 Letztes Release: `v0.2.1` (2026-06-19); dieses README beschreibt den
-neueren Stand bis PHY043 (2026-08-08), der noch nicht als Release markiert ist.
+neueren Stand bis PHY058 (2026-12-23), der noch nicht als Release markiert ist.
 Zitieren: siehe [Zitieren](#zitieren).
 
 > **Status:** Forschungs-Repo (oeffentlich seit 2026-08-17) | XY/BKT-Physik auf Dreiecks-, Honeycomb- und Kagome-Gittern.  
 > **Lizenz:** Apache-2.0 | **Lineage/Provenance:** siehe `SOURCES.md`.  
-> **Aktueller Review-Stand:** Review-Nachtrag 2026-08-08 (`spec/260710 ... v01.md` §4): Messpipeline erneut gegen unabhaengige Orakel defektfrei; PHY040-M3-Guard, Lint-Baseline-Pin, O8/O9 inventarisiert. PHY043 (Audit O1): konventionsfreier Quercheck triangular — qualitativ konsistent mit der Referenz-Lage, 1%-Diskriminierung unbewertet (siehe unten). Davor: Code-Audit 2026-07-10: P0-Geometrie-Fix im Quadratgitter (PHY028/039/040 neu gerechnet, V&V-Anker ehrlich auf ~1% herabgestuft), Pol-Guards in allen Paar-Schaetzern; PHY042/PR #20 als Pipeline-Finding, **kein neuer T_BKT-Bestwert** (Grenzen NR-PHY042-02/03).
+> **Aktueller Mess-Stand (2026-12-23):** W4 v04 honeycomb: T_BKT = 0.5661 +/- 0.0007 (Verdikt LOW_POSITION, vorregistriert; **FINDING, kein Bestwert**, Cross-Family-Review offen), siehe *W4 v04*. Audit O2: die alte Wolff-Stoppregel verzerrt.  
+> **Frueherer Review-Stand:** Review-Nachtrag 2026-08-08 (`spec/260710 ... v01.md` §4): Messpipeline erneut gegen unabhaengige Orakel defektfrei; PHY040-M3-Guard, Lint-Baseline-Pin, O8/O9 inventarisiert. PHY043 (Audit O1): konventionsfreier Quercheck triangular — qualitativ konsistent mit der Referenz-Lage, 1%-Diskriminierung unbewertet (siehe unten). Davor: Code-Audit 2026-07-10: P0-Geometrie-Fix im Quadratgitter (PHY028/039/040 neu gerechnet, V&V-Anker ehrlich auf ~1% herabgestuft), Pol-Guards in allen Paar-Schaetzern; PHY042/PR #20 als Pipeline-Finding, **kein neuer T_BKT-Bestwert** (Grenzen NR-PHY042-02/03).
 
 Phi-Hex untersucht das 2D-XY-Modell und BKT-Physik auf periodischen Gittern: Helicity-Modulus, Nelson-Kosterlitz-Sprung, Wolff-Cluster, Wang-Landau-DOS und Finite-Size-Scaling.
 
@@ -57,7 +58,15 @@ Phi-Hex untersucht das 2D-XY-Modell und BKT-Physik auf periodischen Gittern: Hel
 - **Kein Ersatz fuer die Specs.** Jede Zahl hier hat ihren Vertrag in `spec/` und ihren
   Lauf in `results/`; ohne diese beiden ist eine Zahl aus diesem README nicht zitierfaehig.
 
-## Konvention: Helicity-Modulus per Site
+## Konvention: Helicity-Modulus per Site (historisch; Vergleich mit 2T/pi nur je Flaeche)
+
+> **Hinweis 2026-12-23:** Die Aussage im naechsten Absatz ist ueberholt. Das
+> Nelson-Kosterlitz-Kriterium 2T/pi gilt fuer Upsilon je **Flaeche**. W4 v04 prueft
+> das normierungsfrei auf honeycomb: der Kopplungswert aus G(L/2)/G(L/4) stimmt mit
+> Upsilon je Flaeche bis auf -0.007 ueberein (Quadratgitter: -0.010), je Site liegt er
+> um 0.33 daneben (`results/261223 PHY057 ...`). PHY043/PHY045 zeigten das schon fuer
+> triangular bzw. mehrere Gitter. Die per-Site-Orakel unten bleiben als Orakel der
+> alten Kernel richtig; per-Site-T_BKT-Werte der Tabelle *Mess-Stand* sind Lineage.
 
 Seit dem Audit vom 2026-06-04 wird der Helicity-Modulus per Site normiert. Das ersetzt die fruehere Flaechen-Normierung, die T_BKT um etwa 15 % ueberschaetzt hatte.
 
@@ -88,6 +97,10 @@ aktuellen Vergleich **superseded**. Sie bleiben nur in der Vertrags-Spec als
 Lineage erhalten. Der aktuelle Ledger ist kein Min/Max-Akzeptanzband.
 
 ## Mess-Stand
+
+**Neuester Wert:** honeycomb T_BKT = 0.5661 +/- 0.0007 (W4 v04, PHY056/057, je Flaeche,
+verzerrungsfreier Kernel; Abschnitt *W4 v04*). Die folgende Tabelle ist der **aeltere**
+Stand (per Site, Wolff mit Stoppregel O2, kleine L) und bleibt als Lineage stehen.
 
 | Gitter | aktueller interner Stand | externe Einordnung | Methode |
 |---|---:|---|---|
@@ -344,7 +357,83 @@ unter Python 3.14 (Standard `forkserver`) mit `BrokenProcessPool` ab und war
 ungetestet - behoben ueber `PHY045.job_pool` (gilt auch fuer PHY049 und
 PHY044-WL), parallel und sequenziell sind bitgleich getestet.
 
+## W4 v04 (2026-12-23): T_BKT honeycomb, Audit O2
+
+**Audit O2 - die alte Wolff-Stoppregel verzerrt.** Alle aelteren Wolff-Module messen,
+sobald eine Zielzahl Spins geflippt ist. Der Messzeitpunkt haengt damit an der
+Clustergroesse. Am exakt loesbaren XY-Ring liegt die Regel bis z = +350 daneben, eine
+feste Clusterzahl liegt innerhalb der Fehler; in 2D (L = 16) ist Upsilon/T um 0.3 bis
+0.5 % zu gross. Beim Verhaeltnis G(L/2)/G(L/4) **waechst** der Fehler mit L (bis +0.038 in
+X bei L = 192), deshalb sind die Rohdaten von W4 v03 fuer eine T_BKT-Lage unbrauchbar.
+Spec: `spec/261223 PHI HEX O2 wolff stopping rule v01.md`; Gate-Logs PHY055, PHY058.
+
+**Ergebnis (vorregistriert in `869b960`, vor den Daten): T_BKT = 0.5661 +/- 0.0007**
+(stat 0.0001, Varianten 0.0004, Kontrolle 0.0006), L = 48 bis 240 im Fit, chi2/dof 1.20,
+alle Gates G0 bis G7 PASS, Verdikt **LOW_POSITION** (T + 2 sigma < 0.570).
+Gate-Log: `results/261223 PHY057 w4 v04 adjudication report.{json,txt}`.
+
+Einordnung im Referenzband (Quellen und Konventionen siehe Tabelle oben):
+
+| Quelle | Kanal | T | Abstand / komb. Fehler |
+|---|---|---:|---:|
+| W4 v02 (intern, Stoppregel O2) | Upsilon je Flaeche | 0.5649 +/- 0.0040 | +0.3 |
+| HT-Reihe, Konvention erschlossen | Reihe | 0.5675 +/- 0.0013 | -1.0 |
+| Jiang, PTEP 2024 103A02 | NN | 0.572 +/- 0.003 | -1.9 |
+| Jiang, PTEP 2024 103A02 (nicht im registrierten Vergleich) | Helicity | 0.576 +/- 0.004 | -2.4 |
+| arXiv:2406.12076v4 | Upsilon / WL | 0.576 +/- 0.003 | -3.2 |
+| arXiv:2406.12076v4 | Upsilon / SA | 0.575 +/- 0.008 | -1.1 |
+
+Kontrolle mit gleichem Kernel und Schaetzer: Quadratgitter 0.8920 statt 0.8929 (-0.10 %),
+voll als Fehler gezaehlt. **Nachtraeglich, nicht vorregistriert (PHY058):** Matching gegen
+das Quadratgitter 0.5658 bis 0.5661; hoeherer Term im Fluss 0.5664 bis 0.5665; Neu-Fit der
+alten Upsilon-Daten honeycomb 0.5666, triangular 1.4651 (Hochtemperaturreihe 1.4654),
+square 0.8925, kagome 0.8153.
+
+**Grenzen.** (1) Finding, kein Bestwert: Cross-Family-Review fehlt. (2) Die Messung war
+nicht blind, erwartet war rund 0.566 (Spec Abschnitt 2). (3) LOW_POSITION sagt nichts ueber
+Fehler in publizierten Arbeiten; warum sie hoeher liegen, ist nicht geklaert. (4) Triangular
+und kagome sind nur Neu-Fits alter, leicht verzerrter Daten. (5) X_R und X_Upsilon
+unterscheiden sich um -0.007 (honeycomb) und -0.010 (Quadratgitter); vermutlich Vortexterme hoeherer Ordnung,
+nicht bewiesen.
+
+Eingecheckte Evidenz nachrechnen (kein Messlauf):
+
+```bash
+python "src/261223 PHY056 w4 v04 unbiased helicity rg-flow v01.py" control --analyse-only
+python "src/261223 PHY056 w4 v04 unbiased helicity rg-flow v01.py" honeycomb --analyse-only
+python "src/261223 PHY057 w4 v04 adjudication v01.py"
+python "src/261223 PHY058 post-hoc O2 impact and legacy refit v01.py"
+```
+
+Ohne `--analyse-only` nimmt PHY056 den vorhandenen Checkpoint wieder auf und bricht bei
+anderer Provenienz ab ("checkpoint provenance mismatch"). Beim eingecheckten
+Kontrollprodukt ist das immer so (Schaetzerdateien Stand `238f44c`, Messkernel gleich).
+**Neu messen** darum nur in einem getrennten Checkout, die Evidenz hier bleibt unberuehrt:
+
+```bash
+git worktree add ../phi-hex-remeasure HEAD
+cd ../phi-hex-remeasure
+rm results/261223\ PHY056\ *production.json      # nur im neuen Checkout
+python "src/261223 PHY056 w4 v04 unbiased helicity rg-flow v01.py" control    # rund 0.5 h
+python "src/261223 PHY056 w4 v04 unbiased helicity rg-flow v01.py" honeycomb  # rund 1.3 h
+# Audit O2, rund 7 min. Ohne --scale 4 wuerde der Report durch einen Lauf mit kleinerer
+# Statistik ersetzt; mit --scale 4 nur Bildschirmausgabe.
+python "src/261223 PHY055 wolff stopping-rule audit v01.py" --scale 4
+```
+
+PHY031, PHY045, PHY054, PHY055, PHY056 und die v04-Spec sind per SHA-256 an das Produkt
+gebunden: jede Aenderung laesst G0/G2 fallen. Korrekturen kommen als neue Datei.
+
+**Naechste Schritte:** Cross-Family-Review von W4 v04; triangular und kagome mit dem
+PHY055-Kernel neu messen (eigene Prereg); PHY057 beim naechsten Mal in den `FINGERPRINT`
+aufnehmen.
+
 ## Naechste Stufe nach PHY043 + Review-Nachtrag 2026-08-08
+
+> Historische Liste. Punkt 5 (O1) ist fuer den Code entschieden (je Flaeche, siehe oben);
+> offen bleibt der Konventions-Nachweis je zitierter Referenz. Punkt 6 ist durch O2 ueberholt:
+> kein Re-Run mit dem alten Sweep.
+
 
 1. Mehr Produktions-Statistik, damit die Crossings (24,48)/(32,48) in-Domaene und belastbar werden (NR-PHY042-02 aufloesen).
 2. Walker-robuster Upsilon_4-Dip fuer L>=32 (NR-PHY042-03 aufloesen), dann Dip-FSS Richtung T_BKT.

@@ -472,3 +472,32 @@ die aktuellen Bytes auf dem W4-Haertungs-Branch.
 | 1F7C7CAA3F8638C8 | 2026-11-21 | tests | repo-native: `tests/test_phy044_wl_calibration.py` (+ Rezept-Toleranz der gewaehlten Variante, WL-Kostenskalierung, Variantentabelle; supersediert vorherige Zeile fuer diesen Pfad) |
 | 9145FB1ECD081414 | 2026-11-21 | tests | repo-native: `tests/test_phy051_area_crosscheck.py` (Pool-Test: Delegation an PHY045.job_pool, kein fork auf macOS, fork unter Linux; supersediert vorherige Zeile fuer diesen Pfad) |
 | B0B9E42E1631CA6B | 2026-11-21 | tests | repo-native: `tests/test_codex75_review_findings.py` (+ PHY051 in Pool-Quelltextschranke und Forkserver-Ende-zu-Ende-Test; supersediert vorherige Zeile fuer diesen Pfad) |
+| F3989682A73F1718 | 2026-12-23 | src | repo-native: `src/261223 PHY054 gauss torus reference and rg-flow estimator v01.py` (exakte Gauss-Torus-Referenzen, RG-Fluss-Schaetzer; Orakel Hasenbusch 2005) |
+| D9E15579256C0182 | 2026-12-23 | src | repo-native: `src/261223 PHY055 wolff stopping-rule audit v01.py` (Audit O2 Wolff-Stoppregel, verzerrungsfreier Kernel, VAL-BIT) |
+| 00DED212559DA640 | 2026-12-23 | src | repo-native: `src/261223 PHY056 w4 v04 unbiased helicity rg-flow v01.py` (Kampagnen control/honeycomb und Schaetzer W4 v04) |
+| 48492C84290CC35E | 2026-12-23 | src | repo-native: `src/261223 PHY057 w4 v04 adjudication v01.py` (Adjudikation W4 v04) |
+| F08E7C351AA62E2F | 2026-12-23 | tests | repo-native: `tests/test_phy054_057_w4_v04.py` (Tests PHY054-057) |
+| 09A0C9B9A4D7E181 | 2026-12-23 | src | repo-native: `src/261223 PHY054 gauss torus reference and rg-flow estimator v01.py` (Schaetzer mit l0(T); supersediert vorherige Zeile fuer diesen Pfad) |
+| F679830E2E43CFF2 | 2026-12-23 | src | repo-native: `src/261223 PHY056 w4 v04 unbiased helicity rg-flow v01.py` (Schaetzer am Kontrollgitter eingefroren; supersediert vorherige Zeile fuer diesen Pfad) |
+| E8F027FC844FCFBB | 2026-12-23 | src | repo-native: `src/261223 PHY057 w4 v04 adjudication v01.py` (Gates G0-G7; supersediert vorherige Zeile fuer diesen Pfad) |
+| 40A78CD3457DED30 | 2026-12-23 | tests | repo-native: `tests/test_phy054_057_w4_v04.py` (Tests an eingefrorenen Schaetzer angepasst; supersediert vorherige Zeile fuer diesen Pfad) |
+| 80FABBB3BCDDCF5D | 2026-12-23 | spec | repo-native: `spec/261223 PHI HEX O2 wolff stopping rule v01.md` (Befund Audit O2) |
+| 5065041C0A9A9A38 | 2026-12-23 | spec | repo-native: `spec/261223 PHI HEX w4 honeycomb preregistration v04 rg-flow.md` (Vorregistrierung W4 v04, vor den Honeycomb-Daten) |
+| 9165DF1CA6AF800E | 2026-12-23 | results | repo-native: `results/261223 PHY055 wolff stopping-rule audit report.json` (Audit O2, scale=4, OVERALL PASS) |
+| 8F87A16094BA31F2 | 2026-12-23 | results | repo-native: `results/261223 PHY055 wolff stopping-rule audit report.txt` (Textfassung Audit O2) |
+| 67525E326DB16204 | 2026-12-23 | results | repo-native: `results/261223 PHY056 square-skew control production.json` (Kontrollkampagne 6 L x 11 T x 16 Seeds, Wall 1857 s; Schaetzerdateien im Produkt = Stand 238f44c, Kernel unveraendert) |
+| 1C9403BECAEBA2A2 | 2026-12-23 | src | repo-native: `src/261223 PHY058 post-hoc O2 impact and legacy refit v01.py` (nachtraegliche Diagnose O2-Wirkung auf W4 v03, Neu-Fit alter Upsilon-Daten; noch ohne Report) |
+| F39F151279EC9BBB | 2026-12-23 | results | repo-native: `results/261223 PHY056 honeycomb w4 v04 production.json` (UNVOLLSTAENDIGER Checkpoint der laufenden W4-v04-Produktion, complete=false, nicht auswertbar; wird durch das vollstaendige Produkt supersediert) |
+| E2C5C2B3C0D45BFE | 2026-12-23 | results | repo-native: `results/261223 PHY056 honeycomb w4 v04 production.json` (UNVOLLSTAENDIGER Checkpoint (L=32,48,72), complete=false, nicht auswertbar; supersediert vorherige Zeile fuer diesen Pfad) |
+| 37ECD360B48627DA | 2026-12-23 | results | repo-native: `results/261223 PHY056 honeycomb w4 v04 production.json` (UNVOLLSTAENDIGER Checkpoint (L=32,48,72,108), complete=false, nicht auswertbar; supersediert vorherige Zeile fuer diesen Pfad) |
+| DBB49C486E18A817 | 2026-12-23 | src | repo-native: `src/261223 PHY058 post-hoc O2 impact and legacy refit v01.py` (Teil (c) Matching gegen das Quadratgitter, Eingabe-SHA-256 im Report; geschrieben vor Auswertung der v04-Honeycomb-Daten; supersediert vorherige Zeile fuer diesen Pfad) |
+| 3334125827C310B6 | 2026-12-23 | tests | repo-native: `tests/test_phy058_posthoc_and_o2_guard.py` (6 Tests: O2-Waechter, Matching-Rueckgewinnung, Altdaten-Kontrolle) |
+| 829A49BE7B238EE6 | 2026-12-23 | results | repo-native: `results/261223 PHY056 honeycomb w4 v04 production.json` (UNVOLLSTAENDIGER Checkpoint (L=32..160), complete=false, nicht auswertbar; supersediert vorherige Zeile fuer diesen Pfad) |
+| 5A6B7B3F1F19CA2A | 2026-12-23 | results | repo-native: `results/261223 PHY056 honeycomb w4 v04 production.json` (W4-v04-Produktion VOLLSTAENDIG, 6 L x 13 T x 16 Seeds = 1248 Zeilen, complete=true; supersediert die Checkpoint-Zeilen fuer diesen Pfad) |
+| CE5A2E04166FF202 | 2026-12-23 | src | repo-native: `src/261223 PHY058 post-hoc O2 impact and legacy refit v01.py` (Teil (d) hoeherer Fluss-Term, nach Sicht des Ergebnisses ergaenzt; supersediert vorherige Zeile fuer diesen Pfad) |
+| 0D3FBC433034827A | 2026-12-23 | spec | repo-native: `spec/261223 PHI HEX O2 wolff stopping rule v01.md` (Nachtrag grosse L, Modulliste verweist auf Waechter-Test; supersediert vorherige Zeile fuer diesen Pfad) |
+| 4C749561195A8018 | 2026-12-23 | tests | repo-native: `tests/test_phy058_posthoc_and_o2_guard.py` (10 Tests, dazu Bindung Produkt/Code/Verdikt; supersediert vorherige Zeile fuer diesen Pfad) |
+| 9A9D35792C64E802 | 2026-12-23 | results | repo-native: `results/261223 PHY057 w4 v04 adjudication report.json` (Adjudikation W4 v04, LOW_POSITION, G0-G7 PASS) |
+| 40B78B82C885FCD8 | 2026-12-23 | results | repo-native: `results/261223 PHY057 w4 v04 adjudication report.txt` (Textfassung) |
+| A9E60AC76CE83A6B | 2026-12-23 | results | repo-native: `results/261223 PHY058 post-hoc O2 impact report.json` (nachtraegliche Diagnose, Teile a-d) |
+| 932D816642881D0D | 2026-12-23 | results | repo-native: `results/261223 PHY058 post-hoc O2 impact report.txt` (Textfassung) |

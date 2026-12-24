@@ -23,6 +23,12 @@ KI-Coding-Agent-Anweisungen. Reihenfolge: §1 Working agreements > §2 Conventio
   Prozess-Pools nur ueber `PHY045.job_pool` / `map_jobs` bauen, nie `ProcessPoolExecutor()`
   mit geerbtem Standard-Kontext (Python 3.14: forkserver, Kinder koennen die per Kunstnamen
   geladenen Module nicht importieren).
+- **Wolff-Messungen (Audit O2, 2026-12-23):** Zwischen zwei Messungen liegt eine vorab FESTE Zahl
+  von Cluster-Zuegen (`PHY055.MODE_FIXED`). Die alte Regel "Cluster, bis N Spins geflippt sind"
+  verzerrt; sie bleibt nur in den Alt-Modulen (Lineage), Allowlist und Waechter:
+  `tests/test_phy058_posthoc_and_o2_guard.py`. Neue Messkernel brauchen ein exaktes Orakel
+  (Ring, `PHY055.ring_exact`), nicht nur VAL-BIT und Mixing. Laufende Produktionen: Dateien im
+  `FINGERPRINT` bis zur Adjudikation nicht anfassen.
 - **Provenance:** `SOURCES.md` ist die Integritaets-Wahrheit (SHA-256 je Quelldatei). Quelle ist
   Drive `0Phi Hex` + `Universe 2.0\Hqstphi Hex` (KEINE dde-Doppelhaltung - anders als hex-hqst/u2/u6/hexa-ntk).
 
