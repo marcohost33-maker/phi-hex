@@ -505,3 +505,5 @@ die aktuellen Bytes auf dem W4-Haertungs-Branch.
 | B80AF823AF651EA8 | 2026-12-24 | spec | repo-native: `spec/261224 PHI HEX w5 triangular kagome preregistration v01.md` (Vorregistrierung W5, vor den Daten) |
 | AB2FC9409755066C | 2026-12-24 | tests | repo-native: `tests/test_phy059_w5.py` (22 Tests) |
 | 15D392692B5237A4 | 2026-12-24 | results | repo-native: `results/261224 PHY059 geometry audit.json` (Geometrie-Audit L=16, PASS) |
+| 6CB3C9CF17D2FBC9 | 2026-12-24 | src | repo-native: `src/261224 PHY060 naive crossing bias diagnostic v01.py` (explorativ; per-Site-Hypothese triangular vor den W5-Daten notiert) |
+| 8542E94107F35708 | 2026-12-24 | tests | repo-native: `tests/test_phy060_naive_crossing.py` (4 Tests) |
