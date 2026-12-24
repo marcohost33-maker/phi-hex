@@ -513,3 +513,4 @@ die aktuellen Bytes auf dem W4-Haertungs-Branch.
 | 4C9F10E018114BEE | 2026-12-24 | results | repo-native: `results/261224 PHY059 triangular w5 production.json` (W5 triangular: UNVOLLSTAENDIGER Checkpoint, nicht auswertbar, L=32/48/72/108; supersediert fruehere Zeilen fuer diesen Pfad) |
 | A820B2C4267BBB02 | 2026-12-24 | results | repo-native: `results/261224 PHY059 triangular w5 production.json` (W5 triangular: VOLLSTAENDIG, L=32/48/72/108/160/240; supersediert fruehere Zeilen fuer diesen Pfad) |
 | C28376973B893EB0 | 2026-12-24 | results | repo-native: `results/261224 PHY059 kagome w5 production.json` (W5 kagome: UNVOLLSTAENDIGER Checkpoint, nicht auswertbar, L=24/36; supersediert fruehere Zeilen fuer diesen Pfad) |
+| 41A706D9FC1315A1 | 2026-12-24 | results | repo-native: `results/261224 PHY059 kagome w5 production.json` (W5 kagome: UNVOLLSTAENDIGER Checkpoint, nicht auswertbar, L=24/36/52; supersediert fruehere Zeilen fuer diesen Pfad) |
