@@ -522,3 +522,4 @@ die aktuellen Bytes auf dem W4-Haertungs-Branch.
 | 97C90DB77EB8848F | 2026-12-24 | results | repo-native: `results/261224 PHY059 w5 adjudication report.txt` (Textfassung) |
 | 5C58A0CA3610E515 | 2026-12-24 | results | repo-native: `results/261224 PHY060 naive crossing bias report.json` (explorativ) |
 | EA67F33D957F19AA | 2026-12-24 | results | repo-native: `results/261224 PHY060 naive crossing bias report.txt` (Textfassung) |
+| A29373C3B9CFA5C1 | 2026-12-24 | tests | repo-native: `tests/test_phy059_w5_products.py` (bekannte Grenze der Adjudikation ergaenzt; supersediert fruehere Zeile fuer diesen Pfad) |

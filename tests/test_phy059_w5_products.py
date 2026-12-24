@@ -48,3 +48,30 @@ def test_external_check_and_per_site_hypothesis_as_documented():
         "261224 PHY060 naive crossing bias report.json")["sets"]}
     v = s["triangular per_site"]
     assert 1.43 < v["hks_b1"][0] < v["hks_free"][0] < v["L240"][0] < 1.44
+
+
+def test_known_limit_adjudication_aborts_near_1_418(monkeypatch):
+    """Codex-Befund #86: bei T_BKT = 1.418 (triangular) bricht PHY059 ab.
+
+    Zwei Stellen: dem Matching fehlt unter 1.4216 die 5. Temperatur, und die
+    diagnostische per-Site-Zeile hat kein Datenfenster. PHY059 ist an die
+    Daten gebunden und bleibt unveraendert; der Abbruch ist fail-closed (kein
+    Verdikt). Der Schaetzer selbst trifft 1.418, und die W5-Resultate liegen
+    weit ausserhalb der Grenze."""
+    import test_phy059_w5 as t
+    d = t._product("triangular", 1.418)
+    pts, name = p59.points(d), "triangular"
+    ctrl = p56.points(_json(p56.CAMPAIGNS["control"]["file"]))
+    with pytest.raises(ValueError, match="too few temperatures"):
+        p59.analyse(pts, name, ctrl, n_boot=5)
+    site = p59.points(d, k_scale=p59.LATTICES[name]["area_per_site"])
+    with pytest.warns(RuntimeWarning), pytest.raises(ZeroDivisionError):
+        p56.consistency(site, 48)
+    monkeypatch.setattr(p59, "MATCH_WINDOW", 0.025)
+    a = p59.analyse(pts, name, ctrl, n_boot=5)
+    assert abs(a["primary"]["Tc"] / 1.418 - 1) < 1e-3
+    assert a["sigma_syst"] < 0.0035 * 1.418
+    for name, c in p59.LATTICES.items():
+        r = _verdict(name)
+        assert sum(abs(x / r["T_BKT"] - 1) < 0.02 for x in c["t_grid"]) >= 7
+        assert r["per_site_consistency"]["n"] > 0

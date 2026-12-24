@@ -24,11 +24,16 @@ Findings, keine Bestwerte.
   lag er erst rund 10 s nach Start. Erster Datenblock fertig nach 156 s.
 - Vor den Daten behoben: das Matching aus PHY058 war am Rand des T-Gitters bis 0.45 % falsch
   (synthetisch, honeycomb-Wert unveraendert); tief ungeordnete Zellen brachen die Umkehrung ab.
+- Codex-Befund #86, bestaetigt: die Adjudikation bricht ab, wenn triangular unter 1.4216 laege
+  (Matching ohne 5. Temperatur; dazu die diagnostische per-Site-Zeile bei 1.418). Der eigene
+  Test mit 1.4235 lag knapp darueber. Fail-closed und ohne Wirkung auf die Resultate (je 7
+  Temperaturen im Fenster); PHY059 bleibt eingefroren, ein Test haelt die Grenze fest.
 - Honeycomb- und Quadratgitter-Teil von PHY060 lief vor, der triangular/kagome-Teil nach der
   Adjudikation.
 
 ### Belege
-- Gesamtlauf `pytest -m "not slow"` 2026-12-24 UTC (in vier Teilen): 595 PASS, 4 deselected.
+- Gesamtlauf `pytest -m "not slow"` 2026-12-24 UTC (in vier Teilen): 595 PASS, 4 deselected;
+  danach ein Test ergaenzt, `test_phy059_w5_products.py` 4/4 PASS.
 
 ## [2026-12-23] W4 v04: T_BKT honeycomb 0.5661(7), Audit O2 Wolff-Stoppregel
 

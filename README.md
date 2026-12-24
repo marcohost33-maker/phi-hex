@@ -461,7 +461,10 @@ Sie zieht den Wert nach unten, aber nur auf 1.431 bis 1.439.
 erwartet waren 1.465 und 0.815 (Spec Abschnitt 2). (3) Der Fehler wird von der Kontrolle
 bestimmt (0.10 %), und die ist dieselbe wie in W4 v04: die drei Werte sind darin korreliert.
 (4) Literaturwerte aus Such-Auszuegen, nicht aus Volltexten. (5) Fuer kagome gibt es keine
-externe Referenz mit Fehlerangabe.
+externe Referenz mit Fehlerangabe. (6) Laege triangular unter 1.4216, also auch bei 1.418,
+wuerde PHY059 abbrechen statt LOW_POSITION zu melden (Matching-Fenster und per-Site-Zeile
+ohne genug Temperaturen). Die Resultate betrifft das nicht; der Code ist an die Daten
+gebunden und bleibt so. Fuer den naechsten Lauf: T-Gitter tiefer beginnen.
 
 ```bash
 python "src/261224 PHY059 w5 triangular kagome unbiased rg-flow v01.py" adjudicate  # < 1 min
