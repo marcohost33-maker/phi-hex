@@ -501,3 +501,7 @@ die aktuellen Bytes auf dem W4-Haertungs-Branch.
 | 40B78B82C885FCD8 | 2026-12-23 | results | repo-native: `results/261223 PHY057 w4 v04 adjudication report.txt` (Textfassung) |
 | A9E60AC76CE83A6B | 2026-12-23 | results | repo-native: `results/261223 PHY058 post-hoc O2 impact report.json` (nachtraegliche Diagnose, Teile a-d) |
 | 932D816642881D0D | 2026-12-23 | results | repo-native: `results/261223 PHY058 post-hoc O2 impact report.txt` (Textfassung) |
+| 986B3097022616EF | 2026-12-24 | src | repo-native: `src/261224 PHY059 w5 triangular kagome unbiased rg-flow v01.py` (W5 Geometrie, Kampagnen, Schaetzer, Adjudikation; eingefroren ab Messbeginn) |
+| B80AF823AF651EA8 | 2026-12-24 | spec | repo-native: `spec/261224 PHI HEX w5 triangular kagome preregistration v01.md` (Vorregistrierung W5, vor den Daten) |
+| AB2FC9409755066C | 2026-12-24 | tests | repo-native: `tests/test_phy059_w5.py` (22 Tests) |
+| 15D392692B5237A4 | 2026-12-24 | results | repo-native: `results/261224 PHY059 geometry audit.json` (Geometrie-Audit L=16, PASS) |

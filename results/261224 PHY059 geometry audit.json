@@ -1,0 +1,100 @@
+{
+ "module": "PHY059_geometry_audit",
+ "n_seeds": 16,
+ "attribution": "Coworker Research / Coworkerz",
+ "points": [
+  {
+   "lattice": "triangular",
+   "L": 16,
+   "T": 1.465,
+   "fixed": {
+    "ups_over_t": [
+     0.7309276203033586,
+     0.00028422747772006795
+    ],
+    "bond_cos": [
+     0.6915942296853996,
+     8.802780668649269e-05
+    ],
+    "ratio": [
+     0.9275227785789083,
+     0.00014279858808933986
+    ]
+   },
+   "local": {
+    "ups_over_t": [
+     0.7302743427621494,
+     0.00033656444793776487
+    ],
+    "bond_cos": [
+     0.6914949670397084,
+     6.307182125578636e-05
+    ],
+    "ratio": [
+     0.9277528904745609,
+     0.0001670171785538944
+    ]
+   },
+   "z": {
+    "ups_over_t": 1.4829575597294724,
+    "bond_cos": 0.9166284256975444,
+    "ratio": -1.0471952641907705
+   }
+  },
+  {
+   "lattice": "kagome",
+   "L": 16,
+   "T": 0.815,
+   "fixed": {
+    "ups_over_t": [
+     0.7111610905586812,
+     0.00023342404872529952
+    ],
+    "bond_cos": [
+     0.7548306729586209,
+     6.0345160965919134e-05
+    ],
+    "ratio": [
+     0.9260653459715502,
+     0.00020850463462474304
+    ]
+   },
+   "local": {
+    "ups_over_t": [
+     0.7114467812311933,
+     0.00024030806222110658
+    ],
+    "bond_cos": [
+     0.7548120724587244,
+     2.188237844025078e-05
+    ],
+    "ratio": [
+     0.9262896451597876,
+     0.00017043385663275865
+    ]
+   },
+   "z": {
+    "ups_over_t": -0.8527709295862196,
+    "bond_cos": 0.2897718158877086,
+    "ratio": -0.8329005875769641
+   }
+  }
+ ],
+ "provenance": {
+  "python": "3.13.18",
+  "numpy": "2.5.5",
+  "backend": "numba 0.68.1",
+  "source_sha256": {
+   "src/260607 PHY031 honeycomb tbkt per-site v01.py": "A4D48816122EF3D0BDAD373D3B1495226AE67D9B5655CA99D15EC5B498E6E022",
+   "src/260926 PHY045 helicity normalization O1 test v01.py": "60CBD48FF10138B1745FC235ED48959E3DF43E65B4C161C76F865184949C71D2",
+   "src/261223 PHY054 gauss torus reference and rg-flow estimator v01.py": "09A0C9B9A4D7E181A90809CB691F8D3076D682DC8B3CDBFAF0B9D3B99695C385",
+   "src/261223 PHY055 wolff stopping-rule audit v01.py": "D9E15579256C01820350451E3C3505C9185BFEA6ECE4FE86D71092FCBBB5874A",
+   "src/261223 PHY056 w4 v04 unbiased helicity rg-flow v01.py": "F679830E2E43CFF28D82286A5F9AC042A68C9BB5FEEBA9B044CFFE26FC8BD988",
+   "src/260609 PHY033 kagome tbkt per-site v01.py": "4FF5E1D3DE186AB661EEA11B1D31CF46F9F4931F8D36489807EE4B1ECE95CE89",
+   "src/261223 PHY058 post-hoc O2 impact and legacy refit v01.py": "CE5A2E04166FF202FEF33DCAFE7A8C7883FEA4762DC74A6A790F251944776982",
+   "src/261224 PHY059 w5 triangular kagome unbiased rg-flow v01.py": "986B3097022616EF44A9E8F0B0A18C0D79E11C1CC80154DC9D7FA4B56BA0C8AE"
+  },
+  "spec_sha256": "B80AF823AF651EA829F03B8F7A35090946E6E615C2DD61221D6C9E7C533A4AD1"
+ },
+ "overall_pass": true
+}
