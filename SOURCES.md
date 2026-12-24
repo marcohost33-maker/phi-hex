@@ -509,3 +509,4 @@ die aktuellen Bytes auf dem W4-Haertungs-Branch.
 | 8542E94107F35708 | 2026-12-24 | tests | repo-native: `tests/test_phy060_naive_crossing.py` (4 Tests) |
 | B99FD04D2BD09164 | 2026-12-24 | results | repo-native: `results/261224 PHY059 triangular w5 production.json` (W5 triangular: UNVOLLSTAENDIGER Checkpoint, nicht auswertbar, L=32; supersediert fruehere Zeilen fuer diesen Pfad) |
 | A20DBA477FEBD19A | 2026-12-24 | results | repo-native: `results/261224 PHY059 triangular w5 production.json` (W5 triangular: UNVOLLSTAENDIGER Checkpoint, nicht auswertbar, L=32/48; supersediert fruehere Zeilen fuer diesen Pfad) |
+| 1172CBF7A1509A89 | 2026-12-24 | results | repo-native: `results/261224 PHY059 triangular w5 production.json` (W5 triangular: UNVOLLSTAENDIGER Checkpoint, nicht auswertbar, L=32/48/72; supersediert fruehere Zeilen fuer diesen Pfad) |
