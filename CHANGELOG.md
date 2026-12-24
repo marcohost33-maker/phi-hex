@@ -3,6 +3,40 @@
 Alle nennenswerten Aenderungen an Konventionen, Engine und Mess-Stand.
 Format lose an Keep-a-Changelog angelehnt.
 
+## [2026-12-23] W4 v04: T_BKT honeycomb 0.5661(7), Audit O2 Wolff-Stoppregel
+
+Vorregistriert in `869b960` (vor den Daten), Produktion 1248/1248 Zeilen, Wall 4710 s,
+Adjudikation durch PHY057: **LOW_POSITION**, G0 bis G7 PASS. Finding, kein Bestwert.
+
+### Added
+- PHY054 (Gauss-Torus-Referenzen, RG-Fluss-Schaetzer), PHY055 (Audit O2, Kernel mit fester
+  Clusterzahl), PHY056 (Kampagnen Kontrolle/honeycomb), PHY057 (Adjudikation), PHY058
+  (nachtraeglich: O2-Wirkung je L, Neu-Fits, Matching, hoeherer Fluss-Term).
+- Specs O2 und W4 v04; Tests `test_phy054_057_w4_v04.py`,
+  `test_phy058_posthoc_and_o2_guard.py` (Waechter: kein neues Modul mit der alten Regel).
+
+### Findings
+- **O2:** Messen nach "genug geflippte Spins" verzerrt. W4-v03-Ratio-Daten: Fehler in X
+  waechst von +0.003 (L=48) auf +0.038 (L=192); mit fester Clusterzahl kein Anwachsen.
+  NR-PHY049-01 bleibt als Lauf-Ergebnis stehen, die Rohdaten sind superseded.
+- **O1 honeycomb:** normierungsfrei bestaetigt, Upsilon je Flaeche (per Site 0.33 daneben).
+
+### Offengelegt (Abweichungen und Schwaechen)
+- Audit O2: erster Lauf (scale=1) verfehlte ein Gate knapp (z = 4.97 < 5); Schwelle
+  unveraendert, Statistik vervierfacht.
+- PHY057 fehlt im `FINGERPRINT`; Beleg ist die Git-Historie: seit `869b960` in `src/` und
+  `spec/` nur PHY058 geaendert, bis die Adjudikation gelaufen war.
+- PHY055-CLI: der Report wird nur bei `--scale 1` geschrieben, der eingecheckte stammt aus
+  scale=4 (von Hand persistiert, im Report vermerkt). PHY055 ist eingefroren und bleibt
+  unveraendert; ein Test sichert den Report.
+- Teil (d) von PHY058 (hoeherer Fluss-Term) entstand NACH Sicht des Ergebnisses; Teil (c)
+  nach Beginn der Produktion, aber vor Auswertung der Honeycomb-Daten. Beide nicht im Verdikt.
+
+### Belege
+- Gesamtlauf `pytest -m "not slow"` 2026-12-23 UTC: 565 PASS, 1 FAIL, 4 deselected. Der Fehler
+  war das Doku-Gate `test_phy041_doc_drift.py` (Schreibweise der Referenztabelle im README);
+  README korrigiert, Gate danach einzeln PASS.
+
 ## [2026-11-21] Zwei Codex-Befunde nach dem Merge von #75 behoben
 
 Codex hat seine Review von #75 (Kopf `14c2e0b`) um 03:12 UTC abgeschlossen,
