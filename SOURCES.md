@@ -517,3 +517,8 @@ die aktuellen Bytes auf dem W4-Haertungs-Branch.
 | 6F58C85564CD4C34 | 2026-12-24 | results | repo-native: `results/261224 PHY059 kagome w5 production.json` (W5 kagome: UNVOLLSTAENDIGER Checkpoint, nicht auswertbar, L=24/36/52/76; supersediert fruehere Zeilen fuer diesen Pfad) |
 | 3179CDB7E22967F9 | 2026-12-24 | results | repo-native: `results/261224 PHY059 kagome w5 production.json` (W5 kagome: UNVOLLSTAENDIGER Checkpoint, nicht auswertbar, L=24/36/52/76/112; supersediert fruehere Zeilen fuer diesen Pfad) |
 | 97D49C2349EEE6D1 | 2026-12-24 | results | repo-native: `results/261224 PHY059 kagome w5 production.json` (W5 kagome: VOLLSTAENDIG, L=24/36/52/76/112/168; supersediert fruehere Zeilen fuer diesen Pfad) |
+| D0696C080C7911F4 | 2026-12-24 | tests | repo-native: `tests/test_phy059_w5_products.py` (Bindung Produkt/Code/Verdikt W5) |
+| 393C2FD75A6B07A0 | 2026-12-24 | results | repo-native: `results/261224 PHY059 w5 adjudication report.json` (W5 Adjudikation, G0 bis G7 PASS auf beiden Gittern) |
+| 97C90DB77EB8848F | 2026-12-24 | results | repo-native: `results/261224 PHY059 w5 adjudication report.txt` (Textfassung) |
+| 5C58A0CA3610E515 | 2026-12-24 | results | repo-native: `results/261224 PHY060 naive crossing bias report.json` (explorativ) |
+| EA67F33D957F19AA | 2026-12-24 | results | repo-native: `results/261224 PHY060 naive crossing bias report.txt` (Textfassung) |
